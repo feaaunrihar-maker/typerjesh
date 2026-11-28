@@ -48,7 +48,6 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .typing-text .char.incorrect{color:var(--red);background:rgba(255,107,107,.15);border-radius:2px;}
 .typing-text .char.current{background:var(--accent);color:#fff;animation:pulse 1s infinite;}
 .typing-text .char.pending{color:var(--muted);}
-/* Space under-line */
 .typing-text .char.space-char{border-bottom:3px solid var(--muted);margin:0 2px;}
 .typing-text .char.space-char.current{border-bottom:3px solid #fff;}
 .typing-text .char.space-char.correct{border-bottom:3px solid var(--green);}
@@ -61,7 +60,6 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .key.wide{width:100px;}
 .key.next{border-color:#fff;box-shadow:0 0 0 3px var(--accent);transform:scale(1.08);}
 
-/* Hand Guide */
 .hand-guide{display:flex;justify-content:center;gap:10px;margin-bottom:12px;background:var(--card2);padding:10px;border-radius:10px;border:1px solid var(--border);display:none;}
 .hand-guide.show{display:flex;}
 .hand{display:flex;gap:4px;}
@@ -89,6 +87,15 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .welcome-card .name-input{width:100%;padding:14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:16px;font-family:inherit;outline:none;margin-bottom:12px;display:none;}
 .welcome-card .name-input.show{display:block;}
 .welcome-card .name-input:focus{border-color:var(--accent);}
+
+/* Result Overlay */
+.result-card h2{font-size:24px;color:var(--accent2);margin-bottom:8px;}
+.result-card .res-stats{display:flex;justify-content:space-around;margin:20px 0;background:var(--card2);padding:16px;border-radius:12px;}
+.result-card .res-stat{display:flex;flex-direction:column;}
+.result-card .res-val{font-size:28px;font-weight:700;color:var(--accent);}
+.result-card .res-lbl{font-size:12px;color:var(--muted);}
+.result-card .skip-btn{margin-top:16px;font-size:14px;color:var(--text);background:var(--accent);padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-weight:600;}
+.result-card .countdown{font-size:13px;color:var(--muted);margin-top:8px;}
 
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--accent);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;z-index:9997;opacity:0;transition:.4s;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
@@ -145,6 +152,8 @@ select:focus{border-color:var(--accent);}
   </div>
 
   <div class="typing-box"><div class="typing-text" id="typeText"></div></div>
+  
+  <!-- Keyboard (Hides for fast typists) -->
   <div class="keyboard" id="keyboard"></div>
   
   <!-- Hand Guide (Beginner Mode) -->
@@ -176,6 +185,19 @@ select:focus{border-color:var(--accent);}
     <input type="text" id="welcomeName" class="name-input" placeholder="Your Name" maxlength="20">
     <div class="or-line" id="orLine">— OR —</div>
     <button class="big-btn secondary" id="btnGuest" onclick="startAsGuest()">Start Instantly (Guest)</button>
+  </div>
+</div>
+
+<!-- ============ RESULT OVERLAY ============ -->
+<div class="overlay" id="resultOverlay">
+  <div class="overlay-card result-card">
+    <h2 id="resTitle">🎉 Lesson Complete!</h2>
+    <div class="res-stats">
+      <div class="res-stat"><span class="res-val" id="resSpeed">0</span><span class="res-lbl" id="lblResSpeed">WPM</span></div>
+      <div class="res-stat"><span class="res-val" id="resAcc">0%</span><span class="res-lbl" id="lblResAcc">Accuracy</span></div>
+    </div>
+    <button class="skip-btn" onclick="skipResult()" id="btnSkipRes">Next Lesson (Press Space)</button>
+    <div class="countdown" id="resCountdown">Auto-continuing in 10s...</div>
   </div>
 </div>
 
@@ -238,7 +260,7 @@ select:focus{border-color:var(--accent);}
     <div class="settings-group">
       <div class="settings-group-header" onclick="toggleGroup(this)" id="setTypeHeader">⌨️ Typing</div>
       <div class="settings-group-body">
-        <div class="setting-row"><div><div class="setting-label" id="lblGuide">Finger Guide</div><div class="setting-desc" id="lblGuideSub">Show hands on screen for beginners</div></div>
+        <div class="setting-row"><div><div class="setting-label" id="lblGuide">Visual Help</div><div class="setting-desc" id="lblGuideSub">Keyboard and hands on screen</div></div>
           <select id="setGuide" onchange="set('guide',this.value)"><option value="auto">Auto (Below 15 WPM)</option><option value="always">Always On</option><option value="off">Off</option></select></div>
         <div class="setting-row"><div><div class="setting-label" id="lblErrMode">On Error</div><div class="setting-desc" id="lblErrModeSub">What should happen</div></div>
           <select id="setErrorMode" onchange="set('errorMode',this.value)"><option value="stop">Stop (Fix)</option><option value="continue">Continue</option></select></div>
@@ -272,7 +294,6 @@ select:focus{border-color:var(--accent);}
 </div>
 
 <script>
-/* ========== i18n (Translations) ========== */
 const I18N = {
   en: {
     learn: "Learn", practice: "Practice", test: "Test",
@@ -286,7 +307,7 @@ const I18N = {
     settingsTitle: "⚙️ Settings",
     setLangHeader: "🌐 Language", lblLang: "Interface & Text Language",
     setAppHeader: "🎨 Appearance", lblTheme: "Theme", lblFontSize: "Font Size",
-    setTypeHeader: "⌨️ Typing", lblGuide: "Finger Guide", lblGuideSub: "Show hands on screen for beginners",
+    setTypeHeader: "⌨️ Typing", lblGuide: "Visual Help", lblGuideSub: "Keyboard and hands on screen",
     lblErrMode: "On Error", lblErrModeSub: "What should happen", 
     lblBlind: "Hints", lblBlindSub: "Finger/Key guidance", lblFocus: "Focus Mode", lblFocusSub: "Keyboard only, mouse disabled",
     setAdaptHeader: "🧠 Adaptive", lblAutoDiff: "Difficulty", lblAutoDiffSub: "Changes automatically based on success",
@@ -301,7 +322,8 @@ const I18N = {
     msgGreat: "🌟 {greet}! Speed: {speed} WPM · Accuracy: {acc}%",
     msgGood: "👍 Good! Speed: {speed} WPM · Accuracy: {acc}%",
     msgLow: "💪 Keep going — focus on accuracy first",
-    confirmReset: "Are you sure you want to reset everything? This cannot be undone."
+    confirmReset: "Are you sure you want to reset everything? This cannot be undone.",
+    resTitle: "🎉 Lesson Complete!", btnSkipRes: "Next Lesson (Press Space)", resSpeed: "WPM", resAcc: "Accuracy", countdownTxt: "Auto-continuing in {s}s..."
   },
   hi: {
     learn: "सीखें", practice: "अभ्यास", test: "परीक्षा",
@@ -315,7 +337,7 @@ const I18N = {
     settingsTitle: "⚙️ सेटिंग",
     setLangHeader: "🌐 भाषा", lblLang: "इंटरफ़ेस और टेक्स्ट की भाषा",
     setAppHeader: "🎨 देखने में", lblTheme: "रंग", lblFontSize: "अक्षर का आकार",
-    setTypeHeader: "⌨️ टाइपिंग", lblGuide: "उंगली गाइड", lblGuideSub: "शुरुआती लोगों के लिए स्क्रीन पर हाथ दिखाएं",
+    setTypeHeader: "⌨️ टाइपिंग", lblGuide: "विज़ुअल मदद", lblGuideSub: "स्क्रीन पर कीबोर्ड और हाथ",
     lblErrMode: "गलती होने पर", lblErrModeSub: "क्या करें", 
     lblBlind: "संकेत", lblBlindSub: "उंगली/कुंजी की जानकारी", lblFocus: "ध्यान मोड", lblFocusSub: "सिर्फ कीबोर्ड से काम, माउस बंद",
     setAdaptHeader: "🧠 आपके हिसाब से", lblAutoDiff: "कठिनाई", lblAutoDiffSub: "आपकी सफलता के हिसाब से अपने आप बदले",
@@ -330,7 +352,8 @@ const I18N = {
     msgGreat: "🌟 {greet}! गति: {speed} शब्द/मिनट · सही: {acc}%",
     msgGood: "👍 अच्छा! गति: {speed} · सही: {acc}%",
     msgLow: "💪 धीरे-धीरे बढ़ेगा — सही पर ध्यान दें",
-    confirmReset: "सच में सब कुछ मिटाना है? आपकी सारी progress हमेशा के लिए चली जाएगी।"
+    confirmReset: "सच में सब कुछ मिटाना है? आपकी सारी progress हमेशा के लिए चली जाएगी।",
+    resTitle: "🎉 लेवल पूरा हुआ!", btnSkipRes: "अगला लेवल (Space दबाएं)", resSpeed: "गति", resAcc: "सही", countdownTxt: "{s} सेकंड में अगला लेवल..."
   }
 };
 
@@ -359,7 +382,7 @@ const TEXTS = {
   ]
 };
 
-const STORE = { PROFILES:'tj_p_v22', CURRENT:'tj_c_v22', SETTINGS:'tj_s_v22', GUEST_SESSION:'tj_g_v22' };
+const STORE = { PROFILES:'tj_p_v23', CURRENT:'tj_c_v23', SETTINGS:'tj_s_v23', GUEST_SESSION:'tj_g_v23' };
 const DEF = { theme:'dark', fontSize:22, errorMode:'stop', blind:'off', focus:'off', autoDiff:'on', lang:'en', guide:'auto' };
 
 const FMAP = {'q':'l-pinky','a':'l-pinky','z':'l-pinky','w':'l-ring','s':'l-ring','x':'l-ring','e':'l-middle','d':'l-middle','c':'l-middle','r':'l-index','f':'l-index','v':'l-index','t':'l-index','g':'l-index','b':'l-index','y':'r-index','h':'r-index','n':'r-index','u':'r-index','j':'r-index','m':'r-index','i':'r-middle','k':'r-middle',',':'r-middle','o':'r-ring','l':'r-ring','.':'r-ring','p':'r-pinky',';':'r-pinky','/':'r-pinky',' ':'thumb'};
@@ -371,6 +394,8 @@ let isGuest = true;
 let typing = null;
 let toastTimer = null;
 let currentMode = 'learn';
+let resultTimer = null;
+let isResultOpen = false;
 
 const $ = id => document.getElementById(id);
 function today(){ return new Date().toISOString().slice(0,10); }
@@ -439,6 +464,11 @@ function applyLanguage() {
   $('btnReset').textContent = t.btnReset;
   $('btnCloseSet').textContent = t.btnClose;
 
+  $('resTitle').textContent = t.resTitle;
+  $('btnSkipRes').textContent = t.btnSkipRes;
+  $('lblResSpeed').textContent = t.resSpeed;
+  $('lblResAcc').textContent = t.resAcc;
+
   const selTheme = $('setTheme');
   selTheme.options[0].text = t.themeDark;
   selTheme.options[1].text = t.themeLight;
@@ -482,7 +512,7 @@ function loadSettings(){
     if (el) el.value = settings[k];
   });
   applyLanguage();
-  checkHandGuide();
+  checkVisibility();
 }
 
 function set(key, val){
@@ -493,11 +523,8 @@ function set(key, val){
   if (key==='fontSize') document.documentElement.style.setProperty('--font-size', val + 'px');
   if (key==='blind') { $('fingerHint').style.display = (val==='on') ? 'none' : 'block'; }
   if (key==='focus') setFocusMode(val==='on');
-  if (key==='lang') { 
-    applyLanguage(); 
-    startTyping(); 
-  }
-  if (key==='guide') { checkHandGuide(); }
+  if (key==='lang') { applyLanguage(); startTyping(); }
+  if (key==='guide') { checkVisibility(); }
   showToast(I18N[settings.lang].saved, 'good');
 }
 
@@ -640,9 +667,12 @@ function getContent(){
   const lvl = (profile?.progress.level || 1) - 1;
   
   if (currentMode === 'learn'){
-    return pool[Math.min(lvl, pool.length-1)];
+    // FIX: cycle correctly, no infinite digits
+    return pool[lvl % pool.length];
   } else if (currentMode === 'practice'){
-    return pool[Math.floor(Math.random()*pool.length)];
+    let text = pool[Math.floor(Math.random()*pool.length)];
+    if (typing && typing.text === text) text = pool[(pool.indexOf(text) + 1) % pool.length]; // prevent same text
+    return text;
   } else {
     return lang === 'hi' 
       ? 'सफलता अंतिम नहीं है, असफलता घातक नहीं है: जारी रखने का साहस ही मायने रखता है।'
@@ -663,7 +693,7 @@ function startTyping(){
   renderKeyboard();
   updateTypingStats();
   highlightNext();
-  checkHandGuide();
+  checkVisibility();
 }
 
 function renderTypingText(){
@@ -674,7 +704,7 @@ function renderTypingText(){
     s.className = 'char ' + (i===typing.pos ? 'current' : 'pending');
     if (ch === ' ') {
       s.classList.add('space-char');
-      s.innerHTML = '&nbsp;'; // अब डॉट नहीं, बल्कि एक अंडरलाइन दिखेगी
+      s.innerHTML = '&nbsp;';
     } else {
       s.textContent = ch;
     }
@@ -702,20 +732,30 @@ function renderKeyboard(){
   });
 }
 
-function checkHandGuide(){
-  const guide = $('handGuide');
+function checkVisibility(){
+  const kb = $('keyboard');
+  const hg = $('handGuide');
+  if (settings.blind === 'on') {
+    kb.style.display = 'none';
+    hg.classList.remove('show');
+    return;
+  }
   if (settings.guide === 'always') {
-    guide.classList.add('show');
+    kb.style.display = 'flex';
+    hg.classList.add('show');
   } else if (settings.guide === 'off') {
-    guide.classList.remove('show');
+    kb.style.display = 'none';
+    hg.classList.remove('show');
   } else {
-    // Auto mode
-    if (typing && typing.currentWpm > 0 && typing.currentWpm < 15) {
-      guide.classList.add('show');
-    } else if (typing && typing.currentWpm >= 15) {
-      guide.classList.remove('show');
-    } else if (!typing || typing.total < 5) {
-      guide.classList.add('show'); // Show by default before typing starts
+    // Auto mode: show only if < 15 WPM
+    const speed = typing ? typing.currentWpm : 0;
+    const isBeginner = speed < 15 || !typing || typing.total < 10;
+    if (isBeginner) {
+      kb.style.display = 'flex';
+      hg.classList.add('show');
+    } else {
+      kb.style.display = 'none';
+      hg.classList.remove('show');
     }
   }
 }
@@ -754,11 +794,12 @@ function updateTypingStats(){
   $('tCorrect').className = 'value ' + (acc >= 95 ? 'green' : acc >= 85 ? '' : 'red');
   $('tWrong').textContent = s.errors;
   
-  checkHandGuide();
+  checkVisibility();
   return { speed, acc };
 }
 
 function handleKey(e){
+  if (isResultOpen) return; // disable typing when result overlay is open
   if (!typing || typing.finished) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key.length !== 1) return;
@@ -816,27 +857,36 @@ function finishTyping(){
     if (p.history.length > 20) p.history.shift();
     
     if (settings.autoDiff === 'on' && acc >= 95 && speed >= 15){
-      p.level = Math.min((p.level||1) + 1, TEXTS[settings.lang].length);
+      p.level = (p.level || 1) + 1; // अब लेवल बढ़ता रहेगा
     }
     saveProgress();
   }
 
-  const h = new Date().getHours();
-  const greet = h<12 ? "morning" : h<17 ? "afternoon" : "evening";
-  const t = I18N[settings.lang];
-  let msg = "";
+  // Show 10s Result Screen
+  isResultOpen = true;
+  $('resSpeed').textContent = speed;
+  $('resAcc').textContent = acc + '%';
+  $('resultOverlay').classList.add('show');
   
-  if (acc >= 95 && speed > 0){
-    msg = t.msgGreat.replace('{greet}', t.greetings[greet]).replace('{speed}', speed).replace('{acc}', acc);
-    showToast(msg, 'good');
-  } else if (acc >= 85){
-    msg = t.msgGood.replace('{speed}', speed).replace('{acc}', acc);
-    showToast(msg, '');
-  } else {
-    showToast(t.msgLow, 'warn');
-  }
+  let timeLeft = 10;
+  const t = I18N[settings.lang];
+  $('resCountdown').textContent = t.countdownTxt.replace('{s}', timeLeft);
+  
+  clearInterval(resultTimer);
+  resultTimer = setInterval(() => {
+    timeLeft--;
+    $('resCountdown').textContent = t.countdownTxt.replace('{s}', timeLeft);
+    if (timeLeft <= 0) {
+      skipResult();
+    }
+  }, 1000);
+}
 
-  setTimeout(()=>{ if (!typing?.finished){ return; } startTyping(); }, 1500);
+function skipResult(){
+  clearInterval(resultTimer);
+  isResultOpen = false;
+  $('resultOverlay').classList.remove('show');
+  startTyping(); // Next level starts instantly
 }
 
 function openProgress(){
@@ -878,11 +928,18 @@ function resetAll(){
 
 document.querySelectorAll('.overlay').forEach(overlay => {
   overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) overlay.classList.remove('show');
+    if (e.target === overlay && overlay.id !== 'resultOverlay') overlay.classList.remove('show'); // Result overlay can't be clicked away
   });
 });
 
 document.addEventListener('keydown', (e)=>{
+  if (isResultOpen) {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      skipResult();
+    }
+    return;
+  }
   if (document.querySelector('.overlay.show')) {
     if (e.key === 'Escape') document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));
     return;
