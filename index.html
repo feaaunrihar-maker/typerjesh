@@ -48,7 +48,10 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .typing-text .char.incorrect{color:var(--red);background:rgba(255,107,107,.15);border-radius:2px;}
 .typing-text .char.current{background:var(--accent);color:#fff;animation:pulse 1s infinite;}
 .typing-text .char.pending{color:var(--muted);}
-.typing-text .char.space-char{font-weight:bold;color:#555;}
+/* Space under-line */
+.typing-text .char.space-char{border-bottom:3px solid var(--muted);margin:0 2px;}
+.typing-text .char.space-char.current{border-bottom:3px solid #fff;}
+.typing-text .char.space-char.correct{border-bottom:3px solid var(--green);}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.7;}}
 
 .keyboard{background:var(--card);padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;display:flex;flex-direction:column;gap:5px;user-select:none;}
@@ -58,6 +61,15 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .key.wide{width:100px;}
 .key.next{border-color:#fff;box-shadow:0 0 0 3px var(--accent);transform:scale(1.08);}
 
+/* Hand Guide */
+.hand-guide{display:flex;justify-content:center;gap:10px;margin-bottom:12px;background:var(--card2);padding:10px;border-radius:10px;border:1px solid var(--border);display:none;}
+.hand-guide.show{display:flex;}
+.hand{display:flex;gap:4px;}
+.finger{width:32px;height:45px;border-radius:15px 15px 5px 5px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5px;font-size:10px;color:var(--muted);transition:.2s;}
+.finger.active{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-5px);box-shadow:0 4px 10px rgba(77,171,247,0.4);}
+.thumb-zone{width:80px;height:30px;border-radius:15px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);align-self:flex-end;margin:0 5px;transition:.2s;}
+.thumb-zone.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 10px rgba(77,171,247,0.4);}
+
 .hint{background:var(--card2);border:1px solid var(--border);padding:10px;border-radius:8px;text-align:center;font-size:13px;color:var(--text);}
 .hint strong{color:var(--accent2);}
 
@@ -66,7 +78,6 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .overlay.show{display:flex;}
 .overlay-card{background:var(--card);border:1px solid var(--border);padding:32px 24px;border-radius:16px;max-width:440px;width:100%;text-align:center;max-height:90vh;overflow-y:auto;}
 
-/* Welcome */
 .welcome-card h1{font-size:26px;margin-bottom:8px;}
 .welcome-card p{color:var(--muted);font-size:14px;margin-bottom:24px;}
 .welcome-card .big-btn{width:100%;padding:16px;border-radius:12px;border:none;cursor:pointer;font-size:16px;font-weight:700;font-family:inherit;transition:.2s;display:block;margin-bottom:10px;}
@@ -79,13 +90,11 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .welcome-card .name-input.show{display:block;}
 .welcome-card .name-input:focus{border-color:var(--accent);}
 
-/* Toast */
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--accent);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;z-index:9997;opacity:0;transition:.4s;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 .toast.good{background:var(--accent2);color:#000;}
 .toast.warn{background:var(--yellow);color:#000;}
 
-/* Settings */
 .settings-group{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
 .settings-group-header{padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;background:var(--card2);user-select:none;}
 .settings-group-body{padding:14px 16px;display:none;}
@@ -97,14 +106,13 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 select,input[type="range"]{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;outline:none;font-family:inherit;}
 select:focus{border-color:var(--accent);}
 
-/* Modal */
 .modal-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;}
 .btn{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;transition:.2s;}
 .btn:hover{opacity:.9;}
 .btn-secondary{background:var(--card2);color:var(--text);border:1px solid var(--border);}
 .btn-danger{background:var(--red);}
 
-@media(max-width:768px){.key{width:30px;height:30px;font-size:10px;}.key.wide{width:70px;}.typing-text{font-size:17px;}.typing-box{padding:16px;}.tab{padding:5px 10px;font-size:12px;}.user-chip .name{max-width:50px;}}
+@media(max-width:768px){.key{width:30px;height:30px;font-size:10px;}.key.wide{width:70px;}.typing-text{font-size:17px;}.typing-box{padding:16px;}.tab{padding:5px 10px;font-size:12px;}.user-chip .name{max-width:50px;}.finger{width:24px;height:35px;font-size:9px;}.thumb-zone{width:60px;height:25px;}}
 </style>
 </head>
 <body data-theme="dark">
@@ -138,6 +146,24 @@ select:focus{border-color:var(--accent);}
 
   <div class="typing-box"><div class="typing-text" id="typeText"></div></div>
   <div class="keyboard" id="keyboard"></div>
+  
+  <!-- Hand Guide (Beginner Mode) -->
+  <div class="hand-guide" id="handGuide">
+    <div class="hand">
+      <div class="finger" data-finger="l-pinky">L<br>Pinky</div>
+      <div class="finger" data-finger="l-ring">L<br>Ring</div>
+      <div class="finger" data-finger="l-middle">L<br>Mid</div>
+      <div class="finger" data-finger="l-index">L<br>Index</div>
+    </div>
+    <div class="thumb-zone" data-finger="thumb">Thumb</div>
+    <div class="hand">
+      <div class="finger" data-finger="r-index">R<br>Index</div>
+      <div class="finger" data-finger="r-middle">R<br>Mid</div>
+      <div class="finger" data-finger="r-ring">R<br>Ring</div>
+      <div class="finger" data-finger="r-pinky">R<br>Pinky</div>
+    </div>
+  </div>
+
   <div class="hint" id="fingerHint"><span id="lblFinger">Finger:</span> <strong id="fingerName">—</strong> · <span id="lblNextKey">Next key:</span> <strong id="keyName">—</strong></div>
 </main>
 
@@ -212,6 +238,8 @@ select:focus{border-color:var(--accent);}
     <div class="settings-group">
       <div class="settings-group-header" onclick="toggleGroup(this)" id="setTypeHeader">⌨️ Typing</div>
       <div class="settings-group-body">
+        <div class="setting-row"><div><div class="setting-label" id="lblGuide">Finger Guide</div><div class="setting-desc" id="lblGuideSub">Show hands on screen for beginners</div></div>
+          <select id="setGuide" onchange="set('guide',this.value)"><option value="auto">Auto (Below 15 WPM)</option><option value="always">Always On</option><option value="off">Off</option></select></div>
         <div class="setting-row"><div><div class="setting-label" id="lblErrMode">On Error</div><div class="setting-desc" id="lblErrModeSub">What should happen</div></div>
           <select id="setErrorMode" onchange="set('errorMode',this.value)"><option value="stop">Stop (Fix)</option><option value="continue">Continue</option></select></div>
         <div class="setting-row"><div><div class="setting-label" id="lblBlind">Hints</div><div class="setting-desc" id="lblBlindSub">Finger/Key guidance</div></div>
@@ -258,13 +286,15 @@ const I18N = {
     settingsTitle: "⚙️ Settings",
     setLangHeader: "🌐 Language", lblLang: "Interface & Text Language",
     setAppHeader: "🎨 Appearance", lblTheme: "Theme", lblFontSize: "Font Size",
-    setTypeHeader: "⌨️ Typing", lblErrMode: "On Error", lblErrModeSub: "What should happen", 
+    setTypeHeader: "⌨️ Typing", lblGuide: "Finger Guide", lblGuideSub: "Show hands on screen for beginners",
+    lblErrMode: "On Error", lblErrModeSub: "What should happen", 
     lblBlind: "Hints", lblBlindSub: "Finger/Key guidance", lblFocus: "Focus Mode", lblFocusSub: "Keyboard only, mouse disabled",
     setAdaptHeader: "🧠 Adaptive", lblAutoDiff: "Difficulty", lblAutoDiffSub: "Changes automatically based on success",
     setDangerHeader: "⚠️ Danger Zone", lblReset: "Reset All Progress", lblResetSub: "All your progress will be lost forever", btnReset: "Reset",
     themeDark: "Dark", themeLight: "Light", themeContrast: "High Contrast",
     errStop: "Stop (Fix)", errContinue: "Continue", blindShow: "Show", blindHide: "Hide (Blind Mode)",
     focusOff: "Off", focusOn: "On", autoOn: "Auto", autoOff: "Manual",
+    guideAuto: "Auto (Below 15 WPM)", guideAlways: "Always On", guideOff: "Off",
     saved: "✓ Saved", savedName: "Name added! Progress saved", 
     fingerNames: {'l-pinky':'Left Pinky','r-pinky':'Right Pinky','l-ring':'Left Ring','r-ring':'Right Ring','l-middle':'Left Middle','r-middle':'Right Middle','l-index':'Left Index','r-index':'Right Index','thumb':'Thumb'},
     greetings: { morning: "Good morning", afternoon: "Hello", evening: "Good evening" },
@@ -285,13 +315,15 @@ const I18N = {
     settingsTitle: "⚙️ सेटिंग",
     setLangHeader: "🌐 भाषा", lblLang: "इंटरफ़ेस और टेक्स्ट की भाषा",
     setAppHeader: "🎨 देखने में", lblTheme: "रंग", lblFontSize: "अक्षर का आकार",
-    setTypeHeader: "⌨️ टाइपिंग", lblErrMode: "गलती होने पर", lblErrModeSub: "क्या करें", 
+    setTypeHeader: "⌨️ टाइपिंग", lblGuide: "उंगली गाइड", lblGuideSub: "शुरुआती लोगों के लिए स्क्रीन पर हाथ दिखाएं",
+    lblErrMode: "गलती होने पर", lblErrModeSub: "क्या करें", 
     lblBlind: "संकेत", lblBlindSub: "उंगली/कुंजी की जानकारी", lblFocus: "ध्यान मोड", lblFocusSub: "सिर्फ कीबोर्ड से काम, माउस बंद",
     setAdaptHeader: "🧠 आपके हिसाब से", lblAutoDiff: "कठिनाई", lblAutoDiffSub: "आपकी सफलता के हिसाब से अपने आप बदले",
     setDangerHeader: "⚠️ सावधानी", lblReset: "सब कुछ मिटाएं", lblResetSub: "आपकी सारी प्रगति हमेशा के लिए चली जाएगी", btnReset: "मिटाएं",
     themeDark: "गहरा", themeLight: "हल्का", themeContrast: "ज़्यादा साफ़",
     errStop: "रुकें (सुधारें)", errContinue: "आगे बढ़ें", blindShow: "दिखाएं", blindHide: "छिपाएं (सिर्फ टाइप करें)",
     focusOff: "बंद", focusOn: "चालू", autoOn: "अपने आप", autoOff: "खुद चुनें",
+    guideAuto: "ऑटो (15 WPM से नीचे)", guideAlways: "हमेशा चालू", guideOff: "बंद",
     saved: "✓ सेव हो गया", savedName: "नाम जोड़ दिया! प्रगति सेव होगी",
     fingerNames: {'l-pinky':'बायां पिंकी','r-pinky':'दायां पिंकी','l-ring':'बायां रिंग','r-ring':'दायां रिंग','l-middle':'बायां मिडिल','r-middle':'दायां मिडिल','l-index':'बायां इंडेक्स','r-index':'दायां इंडेक्स','thumb':'अंगूठा'},
     greetings: { morning: "सुप्रभात", afternoon: "नमस्ते", evening: "शुभ संध्या" },
@@ -328,7 +360,7 @@ const TEXTS = {
 };
 
 const STORE = { PROFILES:'tj_p_v22', CURRENT:'tj_c_v22', SETTINGS:'tj_s_v22', GUEST_SESSION:'tj_g_v22' };
-const DEF = { theme:'dark', fontSize:22, errorMode:'stop', blind:'off', focus:'off', autoDiff:'on', lang:'en' };
+const DEF = { theme:'dark', fontSize:22, errorMode:'stop', blind:'off', focus:'off', autoDiff:'on', lang:'en', guide:'auto' };
 
 const FMAP = {'q':'l-pinky','a':'l-pinky','z':'l-pinky','w':'l-ring','s':'l-ring','x':'l-ring','e':'l-middle','d':'l-middle','c':'l-middle','r':'l-index','f':'l-index','v':'l-index','t':'l-index','g':'l-index','b':'l-index','y':'r-index','h':'r-index','n':'r-index','u':'r-index','j':'r-index','m':'r-index','i':'r-middle','k':'r-middle',',':'r-middle','o':'r-ring','l':'r-ring','.':'r-ring','p':'r-pinky',';':'r-pinky','/':'r-pinky',' ':'thumb'};
 const FC = {'l-pinky':'pinky','r-pinky':'pinky','l-ring':'ring','r-ring':'ring','l-middle':'middle','r-middle':'middle','l-index':'index','r-index':'index','thumb':'thumb'};
@@ -353,25 +385,18 @@ function showToast(msg, type=''){
 function closeOverlay(id){ $(id).classList.remove('show'); }
 function toggleGroup(el){ el.parentElement.classList.toggle('open'); }
 
-/* ========== Language & Settings Application ========== */
 function applyLanguage() {
   const lang = settings.lang;
   const t = I18N[lang];
 
-  // Tabs
   $('tabLearn').textContent = t.learn;
   $('tabPractice').textContent = t.practice;
   $('tabTest').textContent = t.test;
-
-  // Stats
   $('lblSpeed').textContent = t.speed;
   $('lblCorrect').textContent = t.correct;
   $('lblWrong').textContent = t.errors;
-
-  // Hint
   $('fingerHint').innerHTML = `<span id="lblFinger">${t.finger}</span> <strong id="fingerName">—</strong> · <span id="lblNextKey">${t.nextKey}</span> <strong id="keyName">—</strong>`;
 
-  // Welcome
   $('welcomeTitle').textContent = t.welcomeTitle;
   $('welcomeSub').textContent = t.welcomeSub;
   $('btnName').textContent = t.btnName;
@@ -379,11 +404,9 @@ function applyLanguage() {
   $('orLine').textContent = t.orLine;
   $('btnGuest').textContent = t.btnGuest;
 
-  // Profile Menu
   $('profileMenuTitle').textContent = t.profileMenuTitle;
   $('btnCloseProfile').textContent = t.btnClose;
 
-  // Progress
   $('progTitle').textContent = t.progTitle;
   $('lblSessions').textContent = t.lblSessions;
   $('lblBest').textContent = t.lblBest;
@@ -392,7 +415,6 @@ function applyLanguage() {
   $('progWeakTitle').textContent = t.progWeakTitle;
   $('btnCloseProg').textContent = t.btnClose;
 
-  // Settings
   $('settingsTitle').textContent = t.settingsTitle;
   $('setLangHeader').textContent = t.setLangHeader;
   $('lblLang').textContent = t.lblLang;
@@ -400,6 +422,8 @@ function applyLanguage() {
   $('lblTheme').textContent = t.lblTheme;
   $('lblFontSize').textContent = t.lblFontSize;
   $('setTypeHeader').textContent = t.setTypeHeader;
+  $('lblGuide').textContent = t.lblGuide;
+  $('lblGuideSub').textContent = t.lblGuideSub;
   $('lblErrMode').textContent = t.lblErrMode;
   $('lblErrModeSub').textContent = t.lblErrModeSub;
   $('lblBlind').textContent = t.lblBlind;
@@ -415,11 +439,15 @@ function applyLanguage() {
   $('btnReset').textContent = t.btnReset;
   $('btnCloseSet').textContent = t.btnClose;
 
-  // Dropdown options
   const selTheme = $('setTheme');
   selTheme.options[0].text = t.themeDark;
   selTheme.options[1].text = t.themeLight;
   selTheme.options[2].text = t.themeContrast;
+
+  const selGuide = $('setGuide');
+  selGuide.options[0].text = t.guideAuto;
+  selGuide.options[1].text = t.guideAlways;
+  selGuide.options[2].text = t.guideOff;
 
   const selErr = $('setErrorMode');
   selErr.options[0].text = t.errStop;
@@ -449,11 +477,12 @@ function loadSettings(){
   document.body.setAttribute('data-theme', settings.theme);
   document.documentElement.style.setProperty('--font-size', settings.fontSize + 'px');
   
-  ['theme','fontSize','errorMode','blind','focus','autoDiff','lang'].forEach(k=>{
+  ['theme','fontSize','errorMode','blind','focus','autoDiff','lang','guide'].forEach(k=>{
     const el = $('set' + k.charAt(0).toUpperCase() + k.slice(1));
     if (el) el.value = settings[k];
   });
   applyLanguage();
+  checkHandGuide();
 }
 
 function set(key, val){
@@ -466,13 +495,12 @@ function set(key, val){
   if (key==='focus') setFocusMode(val==='on');
   if (key==='lang') { 
     applyLanguage(); 
-    if (!typing || typing.finished) startTyping(); 
-    else startTyping(); // Refresh text in new language
+    startTyping(); 
   }
+  if (key==='guide') { checkHandGuide(); }
   showToast(I18N[settings.lang].saved, 'good');
 }
 
-/* ========== Focus Mode ========== */
 let focusMode = false;
 function setFocusMode(on){
   focusMode = on;
@@ -481,7 +509,6 @@ function setFocusMode(on){
   if (on) showToast("🎯 Focus Mode ON — Press ESC to exit");
 }
 
-/* ========== Profiles ========== */
 function loadProfiles(){
   try { return JSON.parse(localStorage.getItem(STORE.PROFILES)) || []; }
   catch(e) { return []; }
@@ -516,7 +543,6 @@ function saveProgress(){
 }
 
 function updateUserChip(){
-  const t = I18N[settings.lang];
   if (profile && !isGuest){
     $('avatarText').textContent = profile.name.charAt(0).toUpperCase();
     $('userName').textContent = profile.name;
@@ -526,7 +552,6 @@ function updateUserChip(){
   }
 }
 
-/* ========== Welcome ========== */
 function showWelcome(){
   $('welcomeOverlay').classList.add('show');
   setTimeout(()=>$('welcomeName').focus(), 100);
@@ -560,7 +585,6 @@ function startAsGuest(){
   showToast('Let\'s start! 🚀', 'good');
 }
 
-/* ========== Profile Menu ========== */
 function openProfileMenu(){
   const body = $('profileMenuBody');
   const t = I18N[settings.lang];
@@ -604,14 +628,12 @@ function switchUser(){
   showWelcome();
 }
 
-/* ========== Mode Switch ========== */
 function switchMode(mode){
   currentMode = mode;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.mode===mode));
   startTyping();
 }
 
-/* ========== Typing Engine ========== */
 function getContent(){
   const lang = settings.lang;
   const pool = TEXTS[lang];
@@ -634,12 +656,14 @@ function startTyping(){
   typing = {
     text: content, pos: 0, correct: 0, total: 0, errors: 0,
     startTime: null, lastKeyTime: 0, finished: false,
-    keyStats: {}, blind, isTest: currentMode === 'test'
+    keyStats: {}, blind, isTest: currentMode === 'test',
+    currentWpm: 0
   };
   renderTypingText();
   renderKeyboard();
   updateTypingStats();
   highlightNext();
+  checkHandGuide();
 }
 
 function renderTypingText(){
@@ -650,7 +674,7 @@ function renderTypingText(){
     s.className = 'char ' + (i===typing.pos ? 'current' : 'pending');
     if (ch === ' ') {
       s.classList.add('space-char');
-      s.textContent = '·';
+      s.innerHTML = '&nbsp;'; // अब डॉट नहीं, बल्कि एक अंडरलाइन दिखेगी
     } else {
       s.textContent = ch;
     }
@@ -678,15 +702,39 @@ function renderKeyboard(){
   });
 }
 
+function checkHandGuide(){
+  const guide = $('handGuide');
+  if (settings.guide === 'always') {
+    guide.classList.add('show');
+  } else if (settings.guide === 'off') {
+    guide.classList.remove('show');
+  } else {
+    // Auto mode
+    if (typing && typing.currentWpm > 0 && typing.currentWpm < 15) {
+      guide.classList.add('show');
+    } else if (typing && typing.currentWpm >= 15) {
+      guide.classList.remove('show');
+    } else if (!typing || typing.total < 5) {
+      guide.classList.add('show'); // Show by default before typing starts
+    }
+  }
+}
+
 function highlightNext(){
   document.querySelectorAll('.key').forEach(k=>k.classList.remove('next'));
+  document.querySelectorAll('.finger, .thumb-zone').forEach(f=>f.classList.remove('active'));
+  
   if (!typing || typing.blind) return;
   const ch = typing.text[typing.pos];
   if (!ch) return;
+  
   const key = document.querySelector(`.key[data-key="${ch.toLowerCase()}"]`);
   if (key) key.classList.add('next');
   
   const finger = FMAP[ch.toLowerCase()] || 'thumb';
+  const fingerEl = document.querySelector(`.finger[data-finger="${finger}"], .thumb-zone[data-finger="${finger}"]`);
+  if (fingerEl) fingerEl.classList.add('active');
+
   const t = I18N[settings.lang];
   $('fingerName').textContent = t.fingerNames[finger] || '—';
   $('keyName').textContent = ch === ' ' ? 'SPACE' : ch.toUpperCase();
@@ -700,10 +748,13 @@ function updateTypingStats(){
   const speed = Math.round((s.correct / 5) / timeMin);
   const acc = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 100;
   
+  s.currentWpm = speed;
   $('tSpeed').textContent = speed;
   $('tCorrect').textContent = acc + '%';
   $('tCorrect').className = 'value ' + (acc >= 95 ? 'green' : acc >= 85 ? '' : 'red');
   $('tWrong').textContent = s.errors;
+  
+  checkHandGuide();
   return { speed, acc };
 }
 
@@ -788,7 +839,6 @@ function finishTyping(){
   setTimeout(()=>{ if (!typing?.finished){ return; } startTyping(); }, 1500);
 }
 
-/* ========== Progress & Settings ========== */
 function openProgress(){
   if (!profile) return;
   const p = profile.progress;
@@ -826,7 +876,6 @@ function resetAll(){
   location.reload();
 }
 
-/* ========== Event Listeners ========== */
 document.querySelectorAll('.overlay').forEach(overlay => {
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) overlay.classList.remove('show');
@@ -845,7 +894,6 @@ document.addEventListener('keydown', (e)=>{
 document.addEventListener('mousedown', (e)=>{ if (focusMode) e.preventDefault(); }, true);
 document.addEventListener('contextmenu', (e)=>{ if (focusMode) e.preventDefault(); }, true);
 
-/* ========== Initialize ========== */
 window.addEventListener('DOMContentLoaded', ()=>{
   loadSettings();
 
