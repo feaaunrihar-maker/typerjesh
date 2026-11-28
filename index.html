@@ -53,7 +53,6 @@ main{max-width:1000px;margin:0 auto;padding:16px;}
 .typing-text .char.space-char.correct{border-bottom:3px solid var(--green);}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.7;}}
 
-/* Stage Progress bar */
 .stage-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:var(--muted);}
 .stage-pill{background:var(--card2);padding:4px 10px;border-radius:12px;border:1px solid var(--border);}
 .stage-pill.active{background:var(--accent);color:#fff;border-color:var(--accent);}
@@ -123,6 +122,9 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
 .btn-secondary{background:var(--card2);color:var(--text);border:1px solid var(--border);}
 .btn-danger{background:var(--red);}
 
+footer{text-align:center;padding:20px;font-size:14px;color:var(--muted);border-top:1px solid var(--border);margin-top:40px;}
+footer a{color:var(--accent);text-decoration:none;margin:0 8px;}
+
 @media(max-width:768px){.key{width:30px;height:30px;font-size:10px;}.key.wide{width:70px;}.typing-text{font-size:17px;}.typing-box{padding:16px;}.tab{padding:5px 10px;font-size:12px;}.user-chip .name{max-width:50px;}.finger{width:24px;height:35px;font-size:9px;}.thumb-zone{width:60px;height:25px;}}
 </style>
 </head>
@@ -151,7 +153,6 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
 </header>
 
 <main>
-  <!-- Stage Progress -->
   <div class="stage-bar" id="stageBar">
     <span class="stage-pill" id="pill1">Stage 1: Home Row</span>
     <span class="stage-pill" id="pill2">Stage 2: Top Row</span>
@@ -189,7 +190,6 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
   <div class="hint" id="fingerHint"><span id="lblFinger">Finger:</span> <strong id="fingerName">—</strong> · <span id="lblNextKey">Next key:</span> <strong id="keyName">—</strong></div>
 </main>
 
-<!-- ============ CUSTOM DRILL MODAL ============ -->
 <div class="overlay" id="customOverlay">
   <div class="overlay-card" style="text-align:left;">
     <h2 style="margin-bottom:12px;text-align:center;">📝 Custom Practice</h2>
@@ -202,7 +202,6 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
   </div>
 </div>
 
-<!-- ============ WELCOME ============ -->
 <div class="overlay" id="welcomeOverlay">
   <div class="overlay-card welcome-card">
     <h1 id="welcomeTitle">🚀 Start Learning Typing</h1>
@@ -214,7 +213,6 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
   </div>
 </div>
 
-<!-- ============ RESULT OVERLAY ============ -->
 <div class="overlay" id="resultOverlay">
   <div class="overlay-card result-card">
     <h2 id="resTitle">🎉 Lesson Complete!</h2>
@@ -227,7 +225,6 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
   </div>
 </div>
 
-<!-- ============ PROFILE MENU ============ -->
 <div class="overlay" id="profileMenuOverlay">
   <div class="overlay-card">
     <h2 id="profileMenuTitle" style="margin-bottom:16px;">Your Profile</h2>
@@ -238,7 +235,6 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
   </div>
 </div>
 
-<!-- ============ PROGRESS SCREEN ============ -->
 <div class="overlay" id="progressOverlay">
   <div class="overlay-card" style="max-width:600px;text-align:left;">
     <h2 id="progTitle" style="text-align:center;margin-bottom:20px;">📊 Your Progress</h2>
@@ -257,7 +253,6 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
   </div>
 </div>
 
-<!-- ============ SETTINGS ============ -->
 <div class="overlay" id="settingsOverlay">
   <div class="overlay-card" style="max-width:520px;text-align:left;">
     <h2 id="settingsTitle" style="text-align:center;margin-bottom:16px;">⚙️ Settings</h2>
@@ -318,6 +313,16 @@ textarea{width:100%;height:100px;padding:10px;background:var(--card2);border:1px
     </div>
   </div>
 </div>
+
+<footer>
+  <p>© 2026 TyperJesh. All rights reserved.</p>
+  <p style="margin-top: 10px;">
+    <a href="about.html">About Us</a> | 
+    <a href="contact.html">Contact Us</a> | 
+    <a href="privacy.html">Privacy Policy</a> | 
+    <a href="terms.html">Terms of Service</a>
+  </p>
+</footer>
 
 <script>
 const I18N = {
@@ -385,7 +390,6 @@ const I18N = {
   }
 };
 
-// 5 Scientific Stages
 const STAGES = [
   { id: 1, keys: 'asdfjkl;gh', target: 15 },
   { id: 2, keys: 'asdfjkl;ghqwertyuiop', target: 20 },
@@ -414,7 +418,6 @@ let isCustomMode = false;
 const $ = id => document.getElementById(id);
 function today(){ return new Date().toISOString().slice(0,10); }
 
-// Audio Context for click sounds
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 }
@@ -452,13 +455,12 @@ function showToast(msg, type=''){
 function closeOverlay(id){ $(id).classList.remove('show'); }
 function toggleGroup(el){ el.parentElement.classList.toggle('open'); }
 
-/* ========== Dynamic Text Generation (Smart Mixing) ========== */
 function getWeakKeys() {
   if (!profile || !profile.progress.keyStats) return '';
   const ks = profile.progress.keyStats;
   const weak = Object.entries(ks)
     .map(([k,v])=>({k, rate: v.total>0 ? v.errors/v.total : 0, total: v.total}))
-    .filter(x=>x.total >= 3 && x.rate > 0.1) // >10% error rate
+    .filter(x=>x.total >= 3 && x.rate > 0.1)
     .sort((a,b)=>b.rate-a.rate)
     .slice(0,3)
     .map(x=>x.k);
@@ -469,7 +471,7 @@ function generateTextForStage(stageId) {
   const stage = STAGES.find(s => s.id === stageId) || STAGES[0];
   let pool = stage.keys;
   const weak = getWeakKeys();
-  if (weak) pool += weak + weak; // Mix weak keys to reinforce memory
+  if (weak) pool += weak + weak;
 
   if (currentMode === 'test') {
     return "The quick brown fox jumps over the lazy dog. Practice makes perfect.";
@@ -488,14 +490,12 @@ function generateTextForStage(stageId) {
   } else if (stageId === 4) {
     const base = ['Hello','World','India','Office','Today','Happy','Shift','Caps','Quick'];
     words = base.sort(() => Math.random() - 0.5);
-    // Add punctuation
     words.push('"Yes!"', 'Wait?', 'Stop:');
   } else {
     const base = ['User2026','Pass123','$100','50%','info@mail.com','Item#5','A&B'];
     words = base.sort(() => Math.random() - 0.5);
   }
 
-  // Build sentences from words
   let result = [];
   for (let i = 0; i < 6; i++) {
     result.push(words[i % words.length]);
@@ -516,15 +516,91 @@ function updateStageBar() {
 
 function applyLanguage() {
   const t = I18N[settings.lang];
-  // ... Language translation mappings
+  $('tabLearn').textContent = t.learn;
+  $('tabPractice').textContent = t.practice;
+  $('tabTest').textContent = t.test;
+  $('lblSpeed').textContent = t.speed;
+  $('lblCorrect').textContent = t.correct;
+  $('lblWrong').textContent = t.errors;
+  $('fingerHint').innerHTML = `<span id="lblFinger">${t.finger}</span> <strong id="fingerName">—</strong> · <span id="lblNextKey">${t.nextKey}</span> <strong id="keyName">—</strong>`;
+
+  $('welcomeTitle').textContent = t.welcomeTitle;
+  $('welcomeSub').textContent = t.welcomeSub;
+  $('btnName').textContent = t.btnName;
+  $('welcomeName').placeholder = t.placeholderName;
+  $('orLine').textContent = t.orLine;
+  $('btnGuest').textContent = t.btnGuest;
+
+  $('profileMenuTitle').textContent = t.profileMenuTitle;
+  $('btnCloseProfile').textContent = t.btnClose;
+
+  $('progTitle').textContent = t.progTitle;
+  $('lblSessions').textContent = t.lblSessions;
+  $('lblBest').textContent = t.lblBest;
+  $('lblStreak').textContent = t.lblStreak;
+  $('progHistTitle').textContent = t.progHistTitle;
+  $('progWeakTitle').textContent = t.progWeakTitle;
+  $('btnCloseProg').textContent = t.btnClose;
+
+  $('settingsTitle').textContent = t.settingsTitle;
+  $('setLangHeader').textContent = t.setLangHeader;
+  $('lblLang').textContent = t.lblLang;
+  $('setAppHeader').textContent = t.setAppHeader;
+  $('lblTheme').textContent = t.lblTheme;
+  $('lblFontSize').textContent = t.lblFontSize;
+  $('setTypeHeader').textContent = t.setTypeHeader;
+  $('lblGuide').textContent = t.lblGuide;
+  $('lblGuideSub').textContent = t.lblGuideSub;
+  $('lblErrMode').textContent = t.lblErrMode;
+  $('lblErrModeSub').textContent = t.lblErrModeSub;
+  $('lblBlind').textContent = t.lblBlind;
+  $('lblBlindSub').textContent = t.lblBlindSub;
+  $('lblFocus').textContent = t.lblFocus;
+  $('lblFocusSub').textContent = t.lblFocusSub;
+  $('setAdaptHeader').textContent = t.setAdaptHeader;
+  $('lblAutoDiff').textContent = t.lblAutoDiff;
+  $('lblAutoDiffSub').textContent = t.lblAutoDiffSub;
+  $('setDangerHeader').textContent = t.setDangerHeader;
+  $('lblReset').textContent = t.lblReset;
+  $('lblResetSub').textContent = t.lblResetSub;
+  $('btnReset').textContent = t.btnReset;
+  $('btnCloseSet').textContent = t.btnClose;
+
   $('resTitle').textContent = t.resTitle;
   $('btnSkipRes').textContent = t.btnSkipRes;
   $('lblResSpeed').textContent = t.resSpeed;
   $('lblResAcc').textContent = t.resAcc;
-  // ... (rest of language logic stays same)
+
+  const selTheme = $('setTheme');
+  selTheme.options[0].text = t.themeDark;
+  selTheme.options[1].text = t.themeLight;
+  selTheme.options[2].text = t.themeContrast;
+
+  const selGuide = $('setGuide');
+  selGuide.options[0].text = t.guideAuto;
+  selGuide.options[1].text = t.guideAlways;
+  selGuide.options[2].text = t.guideOff;
+
+  const selErr = $('setErrorMode');
+  selErr.options[0].text = t.errStop;
+  selErr.options[1].text = t.errContinue;
+
+  const selBlind = $('setBlind');
+  selBlind.options[0].text = t.blindShow;
+  selBlind.options[1].text = t.blindHide;
+
+  const selFocus = $('setFocus');
+  selFocus.options[0].text = t.focusOff;
+  selFocus.options[1].text = t.focusOn;
+
+  const selAuto = $('setAutoDiff');
+  selAuto.options[0].text = t.autoOn;
+  selAuto.options[1].text = t.autoOff;
+
+  updateUserChip();
+  highlightNext();
 }
 
-/* ========== Initializations & State ========== */
 function loadSettings(){
   try {
     const s = JSON.parse(localStorage.getItem(STORE.SETTINGS));
@@ -564,6 +640,139 @@ function toggleSound(){
 }
 function updateSoundBtn(){
   $('soundBtn').textContent = settings.sound === 'on' ? '🔊' : '🔇';
+}
+
+let focusMode = false;
+function setFocusMode(on){
+  focusMode = on;
+  document.body.classList.toggle('focus-mode', on);
+  $('setFocus').value = on ? 'on' : 'off';
+  if (on) showToast("🎯 Focus Mode ON — Press ESC to exit");
+}
+
+function loadProfiles(){
+  try { return JSON.parse(localStorage.getItem(STORE.PROFILES)) || []; }
+  catch(e) { return []; }
+}
+function saveProfiles(p){ localStorage.setItem(STORE.PROFILES, JSON.stringify(p)); }
+
+function createProfile(name){
+  const p = { name, createdAt:Date.now(), progress:{ stage:1, bestSpeed:0, totalSessions:0, keyStats:{}, streak:0, lastDate:null, history:[] } };
+  const profiles = loadProfiles();
+  profiles.push(p);
+  saveProfiles(profiles);
+  profile = p;
+  isGuest = false;
+  localStorage.setItem(STORE.CURRENT, name);
+  localStorage.removeItem(STORE.GUEST_SESSION);
+  updateUserChip();
+}
+function loadProfile(name){
+  const p = loadProfiles().find(x=>x.name===name);
+  if (p) { profile = p; isGuest = false; return true; }
+  return false;
+}
+function saveProgress(){
+  if (!profile) return;
+  if (isGuest) {
+    localStorage.setItem(STORE.GUEST_SESSION, JSON.stringify(profile));
+    return;
+  }
+  const profiles = loadProfiles();
+  const i = profiles.findIndex(x=>x.name===profile.name);
+  if (i>=0){ profiles[i] = profile; saveProfiles(profiles); }
+}
+
+function updateUserChip(){
+  if (profile && !isGuest){
+    $('avatarText').textContent = profile.name.charAt(0).toUpperCase();
+    $('userName').textContent = profile.name;
+  } else {
+    $('avatarText').textContent = settings.lang === 'hi' ? 'आ' : 'U';
+    $('userName').textContent = settings.lang === 'hi' ? 'आप' : 'You';
+  }
+}
+
+function showWelcome(){
+  $('welcomeOverlay').classList.add('show');
+  setTimeout(()=>$('welcomeName').focus(), 100);
+}
+function pickName(){
+  const inp = $('welcomeName');
+  if (!inp.classList.contains('show')){
+    inp.classList.add('show');
+    inp.focus();
+    return;
+  }
+  const name = inp.value.trim();
+  if (!name || name.length < 2){ showToast('Please enter a valid name', 'warn'); return; }
+  if (loadProfiles().some(p=>p.name.toLowerCase()===name.toLowerCase())){
+    loadProfile(name);
+    localStorage.setItem(STORE.CURRENT, name);
+  } else {
+    createProfile(name);
+  }
+  updateUserChip();
+  $('welcomeOverlay').classList.remove('show');
+  startTyping();
+  showToast('Welcome, ' + name + '! 👋', 'good');
+}
+function startAsGuest(){
+  isGuest = true;
+  profile = { name:'Guest', isGuest:true, createdAt:Date.now(), progress:{ stage:1, bestSpeed:0, totalSessions:0, keyStats:{}, streak:0, lastDate:null, history:[] } };
+  updateUserChip();
+  $('welcomeOverlay').classList.remove('show');
+  startTyping();
+  showToast('Let\'s start! 🚀', 'good');
+}
+
+function openProfileMenu(){
+  const body = $('profileMenuBody');
+  const t = I18N[settings.lang];
+  if (isGuest){
+    body.innerHTML = `
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">${settings.lang === 'hi' ? 'अभी आप बिना नाम के सीख रहे हैं। नाम जोड़ें ताकि progress सेव हो जाए।' : 'You are currently learning without a name. Add a name to save your progress.'}</p>
+      <input type="text" id="menuName" placeholder="${t.placeholderName}" maxlength="20" style="width:100%;padding:12px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:15px;font-family:inherit;margin-bottom:12px;outline:none;">
+      <button class="btn" style="width:100%;" onclick="addNameFromMenu()">${settings.lang === 'hi' ? 'नाम जोड़ें और progress सेव करें' : 'Add Name & Save Progress'}</button>
+    `;
+  } else {
+    body.innerHTML = `
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">${settings.lang === 'hi' ? 'नमस्ते' : 'Hello'}, <strong style="color:var(--text);">${profile.name}</strong>!</p>
+      <button class="btn btn-secondary" style="width:100%;" onclick="switchUser()">${settings.lang === 'hi' ? 'दूसरा नाम इस्तेमाल करें' : 'Switch User'}</button>
+    `;
+  }
+  $('profileMenuOverlay').classList.add('show');
+}
+function addNameFromMenu(){
+  const name = $('menuName').value.trim();
+  if (!name || name.length < 2){ showToast('Please enter a name', 'warn'); return; }
+  if (loadProfiles().some(p=>p.name.toLowerCase()===name.toLowerCase())){
+    showToast('Name already exists', 'warn'); return;
+  }
+  const guestProgress = profile.progress;
+  createProfile(name);
+  profile.progress = { ...guestProgress, stage: profile.progress.stage || 1 };
+  saveProgress();
+  updateUserChip();
+  closeOverlay('profileMenuOverlay');
+  showToast(I18N[settings.lang].savedName, 'good');
+}
+function switchUser(){
+  closeOverlay('profileMenuOverlay');
+  isGuest = true;
+  profile = null;
+  localStorage.removeItem(STORE.CURRENT);
+  localStorage.removeItem(STORE.GUEST_SESSION);
+  updateUserChip();
+  $('welcomeName').value = '';
+  $('welcomeName').classList.remove('show');
+  showWelcome();
+}
+
+function switchMode(mode){
+  currentMode = mode;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.mode===mode));
+  startTyping();
 }
 
 function startCustomDrill() {
@@ -621,6 +830,26 @@ function renderTypingText(){
   });
 }
 
+function renderKeyboard(){
+  const kb = $('keyboard');
+  kb.innerHTML = '';
+  const rows = [['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l',';'],['z','x','c','v','b','n','m',',','.','/'],[' ']];
+  rows.forEach(row=>{
+    const rd = document.createElement('div');
+    rd.className = 'kb-row';
+    row.forEach(k=>{
+      const el = document.createElement('div');
+      const finger = FMAP[k] || 'thumb';
+      el.className = 'key ' + (FC[finger]||'thumb');
+      if (k===' '){ el.classList.add('wide'); el.textContent = 'Space'; }
+      else el.textContent = k.toUpperCase();
+      el.dataset.key = k;
+      rd.appendChild(el);
+    });
+    kb.appendChild(rd);
+  });
+}
+
 function checkVisibility(){
   const kb = $('keyboard');
   const hg = $('handGuide');
@@ -648,6 +877,44 @@ function checkVisibility(){
   }
 }
 
+function highlightNext(){
+  document.querySelectorAll('.key').forEach(k=>k.classList.remove('next'));
+  document.querySelectorAll('.finger, .thumb-zone').forEach(f=>f.classList.remove('active'));
+  
+  if (!typing || typing.blind) return;
+  const ch = typing.text[typing.pos];
+  if (!ch) return;
+  
+  const key = document.querySelector(`.key[data-key="${ch.toLowerCase()}"]`);
+  if (key) key.classList.add('next');
+  
+  const finger = FMAP[ch.toLowerCase()] || 'thumb';
+  const fingerEl = document.querySelector(`.finger[data-finger="${finger}"], .thumb-zone[data-finger="${finger}"]`);
+  if (fingerEl) fingerEl.classList.add('active');
+
+  const t = I18N[settings.lang];
+  $('fingerName').textContent = t.fingerNames[finger] || '—';
+  $('keyName').textContent = ch === ' ' ? 'SPACE' : ch.toUpperCase();
+}
+
+function updateTypingStats(){
+  if (!typing) return { speed:0, acc:100 };
+  const s = typing;
+  const timeMs = s.startTime ? (Date.now() - s.startTime) : 0;
+  const timeMin = Math.max(1, timeMs / 1000) / 60; 
+  const speed = Math.round((s.correct / 5) / timeMin);
+  const acc = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 100;
+  
+  s.currentWpm = speed;
+  $('tSpeed').textContent = speed;
+  $('tCorrect').textContent = acc + '%';
+  $('tCorrect').className = 'value ' + (acc >= 95 ? 'green' : acc >= 85 ? '' : 'red');
+  $('tWrong').textContent = s.errors;
+  
+  checkVisibility();
+  return { speed, acc };
+}
+
 function handleKey(e){
   if (isResultOpen) return;
   if (!typing || typing.finished) return;
@@ -660,13 +927,10 @@ function handleKey(e){
   const typed = e.key;
   const nowMs = Date.now();
 
-  // Shift Key Check (Stage 4+)
   if (STAGES[profile?.progress.stage-1]?.shift && !isCustomMode) {
     const isUpperExpected = expected >= 'A' && expected <= 'Z';
     const isUpperTyped = typed >= 'A' && typed <= 'Z';
     
-    // If expected is uppercase but typed is lowercase, it's caught by normal mismatch.
-    // But we can check if user used wrong shift.
     const isLeftHandKey = 'qwertasdfgzxcvb'.includes(expected.toLowerCase());
     const isRightHandKey = 'yuiophjklmn,./'.includes(expected.toLowerCase());
     
@@ -682,6 +946,9 @@ function handleKey(e){
   if (!s.startTime) s.startTime = nowMs;
   s.total++;
   
+  if (!s.keyStats[expected]) s.keyStats[expected] = { total:0, errors:0 };
+  s.keyStats[expected].total++;
+  
   if (typed.toLowerCase() === expected.toLowerCase()){
     playSound('click');
     s.correct++;
@@ -692,6 +959,7 @@ function handleKey(e){
   } else {
     playSound('error');
     s.errors++;
+    s.keyStats[expected].errors++;
     if (settings.errorMode === 'continue'){
       s.pos++;
       if (s.pos >= s.text.length){ finishTyping(); return; }
@@ -733,7 +1001,6 @@ function finishTyping(){
       p.keyStats[k].errors += v.errors;
     });
 
-    // Auto-Unlock Logic (92% accuracy & target speed)
     const curStage = p.stage || 1;
     const curTarget = STAGES[curStage-1]?.target || 15;
     
@@ -744,7 +1011,6 @@ function finishTyping(){
     saveProgress();
   }
 
-  // Show 10s Result Screen
   isResultOpen = true;
   $('resSpeed').textContent = speed;
   $('resAcc').textContent = acc + '%';
@@ -774,7 +1040,49 @@ function skipResult(){
   startTyping(); 
 }
 
-// ... (Rest of the code for profiles, settings UI, loading, etc. remains intact)
+function openProgress(){
+  if (!profile) return;
+  const p = profile.progress;
+  $('pSessions').textContent = p.totalSessions || 0;
+  $('pBest').textContent = (p.bestSpeed || 0) + ' WPM';
+  $('pStreak').textContent = (p.streak || 0);
+
+  const hist = p.history || [];
+  $('pHistory').innerHTML = hist.length
+    ? hist.slice(-5).map(h=>`${h.date} — ${h.speed} WPM · ${h.acc}%`).join('<br>')
+    : 'No practice yet.';
+
+  const ks = p.keyStats || {};
+  const weak = Object.entries(ks)
+    .map(([k,v])=>({k, rate: v.total>0 ? v.errors/v.total : 0, total: v.total}))
+    .filter(x=>x.total >= 5)
+    .sort((a,b)=>b.rate-a.rate)
+    .slice(0,5);
+  $('pWeak').innerHTML = weak.length
+    ? weak.map(w=>{
+        const rate = Math.round(w.rate*100);
+        const color = rate>20 ? 'var(--red)' : rate>10 ? 'var(--yellow)' : 'var(--green)';
+        return `<span style="color:${color};">${w.k.toUpperCase()}</span> — ${rate}% error (${w.total} times)`;
+      }).join('<br>')
+    : 'Practice a bit more to see this.';
+
+  $('progressOverlay').classList.add('show');
+}
+
+function openSettings(){ $('settingsOverlay').classList.add('show'); }
+function openCustomModal(){ $('customOverlay').classList.add('show'); }
+
+function resetAll(){
+  if (!confirm(I18N[settings.lang].confirmReset)) return;
+  [STORE.PROFILES, STORE.CURRENT, STORE.SETTINGS, STORE.GUEST_SESSION].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+
+document.querySelectorAll('.overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay && overlay.id !== 'resultOverlay') overlay.classList.remove('show');
+  });
+});
 
 document.addEventListener('keydown', (e)=>{
   if (isResultOpen) {
@@ -788,6 +1096,9 @@ document.addEventListener('keydown', (e)=>{
   if (e.key === 'Escape' && focusMode){ setFocusMode(false); return; }
   handleKey(e);
 });
+
+document.addEventListener('mousedown', (e)=>{ if (focusMode) e.preventDefault(); }, true);
+document.addEventListener('contextmenu', (e)=>{ if (focusMode) e.preventDefault(); }, true);
 
 window.addEventListener('DOMContentLoaded', ()=>{
   loadSettings();
@@ -813,6 +1124,10 @@ window.addEventListener('DOMContentLoaded', ()=>{
     showWelcome();
   }
   setTimeout(()=>{ document.body.focus(); }, 200);
+});
+
+window.addEventListener('beforeunload', (e)=>{
+  if (focusMode){ e.preventDefault(); e.returnValue = ''; }
 });
 </script>
 </body>
