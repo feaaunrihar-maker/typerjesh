@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TyperJesh — Learn Typing for Free</title>
+<meta name="description" content="Learn touch typing the right way — Free, easy, and adaptive. From beginner to fast typist.">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TyperJesh","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<style>
+:root{--bg:#0a0e17;--card:#131a2a;--card2:#1a2338;--border:#2a3550;--text:#e8edf5;--muted:#8892a8;--accent:#4dabf7;--accent2:#20c997;--green:#51cf66;--red:#ff6b6b;--yellow:#ffd43b;--pinky:#ff6b6b;--ring:#ffa94d;--middle:#ffd43b;--index:#69db7c;--thumb:#4dabf7;--font-size:22px;--font-family:'Courier New',monospace;}
+body[data-theme="light"]{--bg:#f0f4f8;--card:#fff;--card2:#f8fafc;--border:#d1d9e6;--text:#1a2332;--muted:#64748b;--accent:#2563eb;--accent2:#059669;--green:#16a34a;--red:#dc2626;}
+body[data-theme="contrast"]{--bg:#000;--card:#111;--card2:#1a1a1a;--border:#555;--text:#fff;--muted:#ddd;--accent:#00e5ff;--accent2:#00ff88;--green:#00ff00;--red:#ff3333;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background .3s,color .3s;}
+body.focus-mode,body.focus-mode *{cursor:none!important;}
+body.focus-mode::before{content:'';position:fixed;inset:0;border:4px solid var(--accent2);pointer-events:none;z-index:9998;animation:fp 2s infinite;}
+@keyframes fp{0%,100%{opacity:.4;}50%{opacity:1;}}
+.focus-banner{position:fixed;top:0;left:0;right:0;z-index:9999;background:var(--accent2);color:#000;padding:6px 20px;text-align:center;font-weight:600;font-size:13px;display:none;}
+body.focus-mode .focus-banner{display:block;}
+
+header{background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:8px;}
+.logo{font-size:18px;font-weight:700;color:var(--accent);cursor:pointer;}
+.logo span{color:var(--text);}
+.tabs{display:flex;gap:4px;background:var(--card2);padding:4px;border-radius:8px;border:1px solid var(--border);}
+.tab{background:transparent;border:none;color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;transition:.2s;font-family:inherit;}
+.tab.active{background:var(--accent);color:#fff;}
+.hdr-right{display:flex;align-items:center;gap:6px;}
+.icon-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:15px;transition:.2s;}
+.icon-btn:hover{border-color:var(--accent);}
+.user-chip{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--border);padding:4px 10px 4px 4px;border-radius:20px;cursor:pointer;transition:.2s;}
+.user-chip:hover{border-color:var(--accent);}
+.user-chip .avatar{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+.user-chip .name{font-size:13px;font-weight:600;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+main{max-width:1000px;margin:0 auto;padding:16px;}
+.stats-bar{display:flex;gap:12px;background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--border);flex-wrap:wrap;margin-bottom:12px;justify-content:space-around;}
+.stat{text-align:center;flex:1;min-width:60px;}
+.stat .label{font-size:11px;color:var(--muted);}
+.stat .value{font-size:20px;font-weight:700;color:var(--accent);}
+.stat .value.green{color:var(--green);}
+.stat .value.red{color:var(--red);}
+
+.typing-box{background:var(--card);padding:24px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;min-height:120px;}
+.typing-text{font-family:var(--font-family);font-size:var(--font-size);line-height:2;letter-spacing:.5px;word-wrap:break-word;}
+.typing-text .char{position:relative;}
+.typing-text .char.correct{color:var(--green);}
+.typing-text .char.incorrect{color:var(--red);background:rgba(255,107,107,.15);border-radius:2px;}
+.typing-text .char.current{background:var(--accent);color:#fff;animation:pulse 1s infinite;}
+.typing-text .char.pending{color:var(--muted);}
+.typing-text .char.space-char{font-weight:bold;color:#555;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.7;}}
+
+.keyboard{background:var(--card);padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;display:flex;flex-direction:column;gap:5px;user-select:none;}
+.kb-row{display:flex;gap:5px;justify-content:center;}
+.key{width:40px;height:40px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#fff;background:#2a3550;transition:.15s;border:2px solid transparent;}
+.key.pinky{background:var(--pinky);}.key.ring{background:var(--ring);color:#1a1a1a;}.key.middle{background:var(--middle);color:#1a1a1a;}.key.index{background:var(--index);color:#1a1a1a;}.key.thumb{background:var(--thumb);}
+.key.wide{width:100px;}
+.key.next{border-color:#fff;box-shadow:0 0 0 3px var(--accent);transform:scale(1.08);}
+
+.hint{background:var(--card2);border:1px solid var(--border);padding:10px;border-radius:8px;text-align:center;font-size:13px;color:var(--text);}
+.hint strong{color:var(--accent2);}
+
+/* Overlays */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9990;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.show{display:flex;}
+.overlay-card{background:var(--card);border:1px solid var(--border);padding:32px 24px;border-radius:16px;max-width:440px;width:100%;text-align:center;max-height:90vh;overflow-y:auto;}
+
+/* Welcome */
+.welcome-card h1{font-size:26px;margin-bottom:8px;}
+.welcome-card p{color:var(--muted);font-size:14px;margin-bottom:24px;}
+.welcome-card .big-btn{width:100%;padding:16px;border-radius:12px;border:none;cursor:pointer;font-size:16px;font-weight:700;font-family:inherit;transition:.2s;display:block;margin-bottom:10px;}
+.welcome-card .big-btn.primary{background:var(--accent);color:#fff;}
+.welcome-card .big-btn.primary:hover{opacity:.9;transform:translateY(-1px);}
+.welcome-card .big-btn.secondary{background:var(--card2);color:var(--text);border:1px solid var(--border);}
+.welcome-card .big-btn.secondary:hover{border-color:var(--accent);}
+.welcome-card .or-line{color:var(--muted);font-size:12px;margin:12px 0;position:relative;}
+.welcome-card .name-input{width:100%;padding:14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:16px;font-family:inherit;outline:none;margin-bottom:12px;display:none;}
+.welcome-card .name-input.show{display:block;}
+.welcome-card .name-input:focus{border-color:var(--accent);}
+
+/* Toast */
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--accent);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;z-index:9997;opacity:0;transition:.4s;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.good{background:var(--accent2);color:#000;}
+.toast.warn{background:var(--yellow);color:#000;}
+
+/* Settings */
+.settings-group{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.settings-group-header{padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;background:var(--card2);user-select:none;}
+.settings-group-body{padding:14px 16px;display:none;}
+.settings-group.open .settings-group-body{display:block;}
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.setting-row:last-child{border-bottom:none;}
+.setting-label{font-size:14px;}
+.setting-desc{font-size:11px;color:var(--muted);}
+select,input[type="range"]{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:13px;outline:none;font-family:inherit;}
+select:focus{border-color:var(--accent);}
+
+/* Modal */
+.modal-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;}
+.btn{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;transition:.2s;}
+.btn:hover{opacity:.9;}
+.btn-secondary{background:var(--card2);color:var(--text);border:1px solid var(--border);}
+.btn-danger{background:var(--red);}
+
+@media(max-width:768px){.key{width:30px;height:30px;font-size:10px;}.key.wide{width:70px;}.typing-text{font-size:17px;}.typing-box{padding:16px;}.tab{padding:5px 10px;font-size:12px;}.user-chip .name{max-width:50px;}}
+</style>
+</head>
+<body data-theme="dark">
+
+<div class="focus-banner" id="focusBanner">🎯 Focus Mode ON — Press ESC to exit</div>
+<div class="toast" id="toast"></div>
+
+<header>
+  <div class="logo">⚡ Typer<span>Jesh</span></div>
+  <div class="tabs">
+    <button class="tab active" data-mode="learn" id="tabLearn" onclick="switchMode('learn')">Learn</button>
+    <button class="tab" data-mode="practice" id="tabPractice" onclick="switchMode('practice')">Practice</button>
+    <button class="tab" data-mode="test" id="tabTest" onclick="switchMode('test')">Test</button>
+  </div>
+  <div class="hdr-right">
+    <button class="icon-btn" onclick="openProgress()" title="Your Progress">📊</button>
+    <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+    <div class="user-chip" onclick="openProfileMenu()">
+      <div class="avatar" id="avatarText">U</div>
+      <div class="name" id="userName">You</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stats-bar">
+    <div class="stat"><div class="label" id="lblSpeed">Speed</div><div class="value" id="tSpeed">0</div></div>
+    <div class="stat"><div class="label" id="lblCorrect">Accuracy</div><div class="value green" id="tCorrect">100%</div></div>
+    <div class="stat"><div class="label" id="lblWrong">Errors</div><div class="value red" id="tWrong">0</div></div>
+  </div>
+
+  <div class="typing-box"><div class="typing-text" id="typeText"></div></div>
+  <div class="keyboard" id="keyboard"></div>
+  <div class="hint" id="fingerHint"><span id="lblFinger">Finger:</span> <strong id="fingerName">—</strong> · <span id="lblNextKey">Next key:</span> <strong id="keyName">—</strong></div>
+</main>
+
+<!-- ============ WELCOME ============ -->
+<div class="overlay" id="welcomeOverlay">
+  <div class="overlay-card welcome-card">
+    <h1 id="welcomeTitle">🚀 Start Learning Typing</h1>
+    <p id="welcomeSub">Start in one click — no forms, no long waits</p>
+    <button class="big-btn primary" id="btnName" onclick="pickName()">Add Name (Save Progress)</button>
+    <input type="text" id="welcomeName" class="name-input" placeholder="Your Name" maxlength="20">
+    <div class="or-line" id="orLine">— OR —</div>
+    <button class="big-btn secondary" id="btnGuest" onclick="startAsGuest()">Start Instantly (Guest)</button>
+  </div>
+</div>
+
+<!-- ============ PROFILE MENU ============ -->
+<div class="overlay" id="profileMenuOverlay">
+  <div class="overlay-card">
+    <h2 id="profileMenuTitle" style="margin-bottom:16px;">Your Profile</h2>
+    <div id="profileMenuBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="btnCloseProfile" onclick="closeOverlay('profileMenuOverlay')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROGRESS SCREEN ============ -->
+<div class="overlay" id="progressOverlay">
+  <div class="overlay-card" style="max-width:600px;text-align:left;">
+    <h2 id="progTitle" style="text-align:center;margin-bottom:20px;">📊 Your Progress</h2>
+    <div class="stats-bar">
+      <div class="stat"><div class="label" id="lblSessions">Total Sessions</div><div class="value" id="pSessions">0</div></div>
+      <div class="stat"><div class="label" id="lblBest">Best Speed</div><div class="value green" id="pBest">—</div></div>
+      <div class="stat"><div class="label" id="lblStreak">Day Streak</div><div class="value" id="pStreak">0</div></div>
+    </div>
+    <h3 id="progHistTitle" style="font-size:15px;margin:20px 0 10px;">Recent Practices</h3>
+    <div id="pHistory" style="font-size:13px;color:var(--muted);line-height:1.9;"></div>
+    <h3 id="progWeakTitle" style="font-size:15px;margin:20px 0 10px;">Keys to work on</h3>
+    <div id="pWeak" style="font-size:13px;line-height:1.9;"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btnCloseProg" onclick="closeOverlay('progressOverlay')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div class="overlay" id="settingsOverlay">
+  <div class="overlay-card" style="max-width:520px;text-align:left;">
+    <h2 id="settingsTitle" style="text-align:center;margin-bottom:16px;">⚙️ Settings</h2>
+
+    <div class="settings-group open">
+      <div class="settings-group-header" onclick="toggleGroup(this)" id="setLangHeader">🌐 Language</div>
+      <div class="settings-group-body">
+        <div class="setting-row"><div class="setting-label" id="lblLang">Interface & Text Language</div>
+          <select id="setLang" onchange="set('lang',this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+          </select></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-group-header" onclick="toggleGroup(this)" id="setAppHeader">🎨 Appearance</div>
+      <div class="settings-group-body">
+        <div class="setting-row"><div class="setting-label" id="lblTheme">Theme</div>
+          <select id="setTheme" onchange="set('theme',this.value)"><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High Contrast</option></select></div>
+        <div class="setting-row"><div class="setting-label" id="lblFontSize">Font Size</div>
+          <input type="range" id="setFontSize" min="16" max="32" value="22" oninput="set('fontSize',this.value)"></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-group-header" onclick="toggleGroup(this)" id="setTypeHeader">⌨️ Typing</div>
+      <div class="settings-group-body">
+        <div class="setting-row"><div><div class="setting-label" id="lblErrMode">On Error</div><div class="setting-desc" id="lblErrModeSub">What should happen</div></div>
+          <select id="setErrorMode" onchange="set('errorMode',this.value)"><option value="stop">Stop (Fix)</option><option value="continue">Continue</option></select></div>
+        <div class="setting-row"><div><div class="setting-label" id="lblBlind">Hints</div><div class="setting-desc" id="lblBlindSub">Finger/Key guidance</div></div>
+          <select id="setBlind" onchange="set('blind',this.value)"><option value="off">Show</option><option value="on">Hide (Blind Mode)</option></select></div>
+        <div class="setting-row"><div><div class="setting-label" id="lblFocus">Focus Mode</div><div class="setting-desc" id="lblFocusSub">Keyboard only, mouse disabled</div></div>
+          <select id="setFocus" onchange="setFocusMode(this.value==='on')"><option value="off">Off</option><option value="on">On</option></select></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-group-header" onclick="toggleGroup(this)" id="setAdaptHeader">🧠 Adaptive</div>
+      <div class="settings-group-body">
+        <div class="setting-row"><div><div class="setting-label" id="lblAutoDiff">Difficulty</div><div class="setting-desc" id="lblAutoDiffSub">Changes automatically based on success</div></div>
+          <select id="setAutoDiff" onchange="set('autoDiff',this.value)"><option value="on">Auto</option><option value="off">Manual</option></select></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-group-header" onclick="toggleGroup(this)" id="setDangerHeader">⚠️ Danger Zone</div>
+      <div class="settings-group-body">
+        <div class="setting-row"><div><div class="setting-label" id="lblReset">Reset All Progress</div><div class="setting-desc" id="lblResetSub">All your progress will be lost forever</div></div>
+          <button class="btn btn-danger" id="btnReset" onclick="resetAll()">Reset</button></div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" id="btnCloseSet" onclick="closeOverlay('settingsOverlay')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========== i18n (Translations) ========== */
+const I18N = {
+  en: {
+    learn: "Learn", practice: "Practice", test: "Test",
+    speed: "Speed", correct: "Accuracy", errors: "Errors",
+    finger: "Finger:", nextKey: "Next key:",
+    welcomeTitle: "🚀 Start Learning Typing", welcomeSub: "Start in one click — no forms, no long waits",
+    btnName: "Add Name (Save Progress)", placeholderName: "Your Name", orLine: "— OR —", btnGuest: "Start Instantly (Guest)",
+    profileMenuTitle: "Your Profile", btnClose: "Close",
+    progTitle: "📊 Your Progress", lblSessions: "Total Sessions", lblBest: "Best Speed", lblStreak: "Day Streak",
+    progHistTitle: "Recent Practices", progWeakTitle: "Keys to work on",
+    settingsTitle: "⚙️ Settings",
+    setLangHeader: "🌐 Language", lblLang: "Interface & Text Language",
+    setAppHeader: "🎨 Appearance", lblTheme: "Theme", lblFontSize: "Font Size",
+    setTypeHeader: "⌨️ Typing", lblErrMode: "On Error", lblErrModeSub: "What should happen", 
+    lblBlind: "Hints", lblBlindSub: "Finger/Key guidance", lblFocus: "Focus Mode", lblFocusSub: "Keyboard only, mouse disabled",
+    setAdaptHeader: "🧠 Adaptive", lblAutoDiff: "Difficulty", lblAutoDiffSub: "Changes automatically based on success",
+    setDangerHeader: "⚠️ Danger Zone", lblReset: "Reset All Progress", lblResetSub: "All your progress will be lost forever", btnReset: "Reset",
+    themeDark: "Dark", themeLight: "Light", themeContrast: "High Contrast",
+    errStop: "Stop (Fix)", errContinue: "Continue", blindShow: "Show", blindHide: "Hide (Blind Mode)",
+    focusOff: "Off", focusOn: "On", autoOn: "Auto", autoOff: "Manual",
+    saved: "✓ Saved", savedName: "Name added! Progress saved", 
+    fingerNames: {'l-pinky':'Left Pinky','r-pinky':'Right Pinky','l-ring':'Left Ring','r-ring':'Right Ring','l-middle':'Left Middle','r-middle':'Right Middle','l-index':'Left Index','r-index':'Right Index','thumb':'Thumb'},
+    greetings: { morning: "Good morning", afternoon: "Hello", evening: "Good evening" },
+    msgGreat: "🌟 {greet}! Speed: {speed} WPM · Accuracy: {acc}%",
+    msgGood: "👍 Good! Speed: {speed} WPM · Accuracy: {acc}%",
+    msgLow: "💪 Keep going — focus on accuracy first",
+    confirmReset: "Are you sure you want to reset everything? This cannot be undone."
+  },
+  hi: {
+    learn: "सीखें", practice: "अभ्यास", test: "परीक्षा",
+    speed: "गति", correct: "सही", errors: "गलतियां",
+    finger: "सही उंगली:", nextKey: "अगली कुंजी:",
+    welcomeTitle: "🚀 टाइपिंग सीखना शुरू करें", welcomeSub: "बस एक क्लिक में शुरू — कोई फॉर्म नहीं, कोई लंबा इंतज़ार नहीं",
+    btnName: "मेरा नाम बताएं (progress सेव होगी)", placeholderName: "आपका नाम", orLine: "— या —", btnGuest: "सीधे शुरू करें (बिना नाम के)",
+    profileMenuTitle: "आपका प्रोफाइल", btnClose: "बंद करें",
+    progTitle: "📊 आपकी प्रगति", lblSessions: "कुल अभ्यास", lblBest: "सबसे तेज़", lblStreak: "लगातार दिन",
+    progHistTitle: "पिछले कुछ अभ्यास", progWeakTitle: "किन कुंजियों पर मेहनत करें",
+    settingsTitle: "⚙️ सेटिंग",
+    setLangHeader: "🌐 भाषा", lblLang: "इंटरफ़ेस और टेक्स्ट की भाषा",
+    setAppHeader: "🎨 देखने में", lblTheme: "रंग", lblFontSize: "अक्षर का आकार",
+    setTypeHeader: "⌨️ टाइपिंग", lblErrMode: "गलती होने पर", lblErrModeSub: "क्या करें", 
+    lblBlind: "संकेत", lblBlindSub: "उंगली/कुंजी की जानकारी", lblFocus: "ध्यान मोड", lblFocusSub: "सिर्फ कीबोर्ड से काम, माउस बंद",
+    setAdaptHeader: "🧠 आपके हिसाब से", lblAutoDiff: "कठिनाई", lblAutoDiffSub: "आपकी सफलता के हिसाब से अपने आप बदले",
+    setDangerHeader: "⚠️ सावधानी", lblReset: "सब कुछ मिटाएं", lblResetSub: "आपकी सारी प्रगति हमेशा के लिए चली जाएगी", btnReset: "मिटाएं",
+    themeDark: "गहरा", themeLight: "हल्का", themeContrast: "ज़्यादा साफ़",
+    errStop: "रुकें (सुधारें)", errContinue: "आगे बढ़ें", blindShow: "दिखाएं", blindHide: "छिपाएं (सिर्फ टाइप करें)",
+    focusOff: "बंद", focusOn: "चालू", autoOn: "अपने आप", autoOff: "खुद चुनें",
+    saved: "✓ सेव हो गया", savedName: "नाम जोड़ दिया! प्रगति सेव होगी",
+    fingerNames: {'l-pinky':'बायां पिंकी','r-pinky':'दायां पिंकी','l-ring':'बायां रिंग','r-ring':'दायां रिंग','l-middle':'बायां मिडिल','r-middle':'दायां मिडिल','l-index':'बायां इंडेक्स','r-index':'दायां इंडेक्स','thumb':'अंगूठा'},
+    greetings: { morning: "सुप्रभात", afternoon: "नमस्ते", evening: "शुभ संध्या" },
+    msgGreat: "🌟 {greet}! गति: {speed} शब्द/मिनट · सही: {acc}%",
+    msgGood: "👍 अच्छा! गति: {speed} · सही: {acc}%",
+    msgLow: "💪 धीरे-धीरे बढ़ेगा — सही पर ध्यान दें",
+    confirmReset: "सच में सब कुछ मिटाना है? आपकी सारी progress हमेशा के लिए चली जाएगी।"
+  }
+};
+
+const TEXTS = {
+  en: [
+    'fj jf fj jf ff jj fj jf jj ff',
+    'fj dk fj dk fd jk df kj fjdk',
+    'asdf jkl; asdf jkl; sad lad ask fall all',
+    'qwer tyui op qwer tyui quiet worry type',
+    'zxcv bnm, zxcv bnm, mix box van name come',
+    'the quick brown fox jumps over the lazy dog',
+    'Hello World My Name The Quick Brown Fox',
+    'the sun rises in the east and sets in the west',
+    'practice makes perfect keep going every day',
+    '1 2 3 4 5 6 7 8 9 0 10 20 30 40 50'
+  ],
+  hi: [
+    'क ख ग घ ङ च छ ज झ ञ',
+    'ट ठ ड ढ ण त थ द ध न',
+    'प फ ब भ म य र ल व श',
+    'स ह क्ष त्र ज्ञ अ आ इ ई',
+    'कमल कबूतर पतंग रथ बस',
+    'नमस्ते आप कैसे हैं मैं ठीक हूँ',
+    'भारत माता की जय हिंदी हमारी भाषा है',
+    'सही तरीके से टाइपिंग सीखें रोज अभ्यास करें'
+  ]
+};
+
+const STORE = { PROFILES:'tj_p_v22', CURRENT:'tj_c_v22', SETTINGS:'tj_s_v22', GUEST_SESSION:'tj_g_v22' };
+const DEF = { theme:'dark', fontSize:22, errorMode:'stop', blind:'off', focus:'off', autoDiff:'on', lang:'en' };
+
+const FMAP = {'q':'l-pinky','a':'l-pinky','z':'l-pinky','w':'l-ring','s':'l-ring','x':'l-ring','e':'l-middle','d':'l-middle','c':'l-middle','r':'l-index','f':'l-index','v':'l-index','t':'l-index','g':'l-index','b':'l-index','y':'r-index','h':'r-index','n':'r-index','u':'r-index','j':'r-index','m':'r-index','i':'r-middle','k':'r-middle',',':'r-middle','o':'r-ring','l':'r-ring','.':'r-ring','p':'r-pinky',';':'r-pinky','/':'r-pinky',' ':'thumb'};
+const FC = {'l-pinky':'pinky','r-pinky':'pinky','l-ring':'ring','r-ring':'ring','l-middle':'middle','r-middle':'middle','l-index':'index','r-index':'index','thumb':'thumb'};
+
+let settings = {...DEF};
+let profile = null;
+let isGuest = true;
+let typing = null;
+let toastTimer = null;
+let currentMode = 'learn';
+
+const $ = id => document.getElementById(id);
+function today(){ return new Date().toISOString().slice(0,10); }
+
+function showToast(msg, type=''){
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+function closeOverlay(id){ $(id).classList.remove('show'); }
+function toggleGroup(el){ el.parentElement.classList.toggle('open'); }
+
+/* ========== Language & Settings Application ========== */
+function applyLanguage() {
+  const lang = settings.lang;
+  const t = I18N[lang];
+
+  // Tabs
+  $('tabLearn').textContent = t.learn;
+  $('tabPractice').textContent = t.practice;
+  $('tabTest').textContent = t.test;
+
+  // Stats
+  $('lblSpeed').textContent = t.speed;
+  $('lblCorrect').textContent = t.correct;
+  $('lblWrong').textContent = t.errors;
+
+  // Hint
+  $('fingerHint').innerHTML = `<span id="lblFinger">${t.finger}</span> <strong id="fingerName">—</strong> · <span id="lblNextKey">${t.nextKey}</span> <strong id="keyName">—</strong>`;
+
+  // Welcome
+  $('welcomeTitle').textContent = t.welcomeTitle;
+  $('welcomeSub').textContent = t.welcomeSub;
+  $('btnName').textContent = t.btnName;
+  $('welcomeName').placeholder = t.placeholderName;
+  $('orLine').textContent = t.orLine;
+  $('btnGuest').textContent = t.btnGuest;
+
+  // Profile Menu
+  $('profileMenuTitle').textContent = t.profileMenuTitle;
+  $('btnCloseProfile').textContent = t.btnClose;
+
+  // Progress
+  $('progTitle').textContent = t.progTitle;
+  $('lblSessions').textContent = t.lblSessions;
+  $('lblBest').textContent = t.lblBest;
+  $('lblStreak').textContent = t.lblStreak;
+  $('progHistTitle').textContent = t.progHistTitle;
+  $('progWeakTitle').textContent = t.progWeakTitle;
+  $('btnCloseProg').textContent = t.btnClose;
+
+  // Settings
+  $('settingsTitle').textContent = t.settingsTitle;
+  $('setLangHeader').textContent = t.setLangHeader;
+  $('lblLang').textContent = t.lblLang;
+  $('setAppHeader').textContent = t.setAppHeader;
+  $('lblTheme').textContent = t.lblTheme;
+  $('lblFontSize').textContent = t.lblFontSize;
+  $('setTypeHeader').textContent = t.setTypeHeader;
+  $('lblErrMode').textContent = t.lblErrMode;
+  $('lblErrModeSub').textContent = t.lblErrModeSub;
+  $('lblBlind').textContent = t.lblBlind;
+  $('lblBlindSub').textContent = t.lblBlindSub;
+  $('lblFocus').textContent = t.lblFocus;
+  $('lblFocusSub').textContent = t.lblFocusSub;
+  $('setAdaptHeader').textContent = t.setAdaptHeader;
+  $('lblAutoDiff').textContent = t.lblAutoDiff;
+  $('lblAutoDiffSub').textContent = t.lblAutoDiffSub;
+  $('setDangerHeader').textContent = t.setDangerHeader;
+  $('lblReset').textContent = t.lblReset;
+  $('lblResetSub').textContent = t.lblResetSub;
+  $('btnReset').textContent = t.btnReset;
+  $('btnCloseSet').textContent = t.btnClose;
+
+  // Dropdown options
+  const selTheme = $('setTheme');
+  selTheme.options[0].text = t.themeDark;
+  selTheme.options[1].text = t.themeLight;
+  selTheme.options[2].text = t.themeContrast;
+
+  const selErr = $('setErrorMode');
+  selErr.options[0].text = t.errStop;
+  selErr.options[1].text = t.errContinue;
+
+  const selBlind = $('setBlind');
+  selBlind.options[0].text = t.blindShow;
+  selBlind.options[1].text = t.blindHide;
+
+  const selFocus = $('setFocus');
+  selFocus.options[0].text = t.focusOff;
+  selFocus.options[1].text = t.focusOn;
+
+  const selAuto = $('setAutoDiff');
+  selAuto.options[0].text = t.autoOn;
+  selAuto.options[1].text = t.autoOff;
+
+  updateUserChip();
+  highlightNext();
+}
+
+function loadSettings(){
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE.SETTINGS));
+    if (s) settings = {...DEF, ...s};
+  } catch(e){}
+  document.body.setAttribute('data-theme', settings.theme);
+  document.documentElement.style.setProperty('--font-size', settings.fontSize + 'px');
+  
+  ['theme','fontSize','errorMode','blind','focus','autoDiff','lang'].forEach(k=>{
+    const el = $('set' + k.charAt(0).toUpperCase() + k.slice(1));
+    if (el) el.value = settings[k];
+  });
+  applyLanguage();
+}
+
+function set(key, val){
+  if (key==='fontSize') val = Number(val);
+  settings[key] = val;
+  localStorage.setItem(STORE.SETTINGS, JSON.stringify(settings));
+  if (key==='theme') document.body.setAttribute('data-theme', val);
+  if (key==='fontSize') document.documentElement.style.setProperty('--font-size', val + 'px');
+  if (key==='blind') { $('fingerHint').style.display = (val==='on') ? 'none' : 'block'; }
+  if (key==='focus') setFocusMode(val==='on');
+  if (key==='lang') { 
+    applyLanguage(); 
+    if (!typing || typing.finished) startTyping(); 
+    else startTyping(); // Refresh text in new language
+  }
+  showToast(I18N[settings.lang].saved, 'good');
+}
+
+/* ========== Focus Mode ========== */
+let focusMode = false;
+function setFocusMode(on){
+  focusMode = on;
+  document.body.classList.toggle('focus-mode', on);
+  $('setFocus').value = on ? 'on' : 'off';
+  if (on) showToast("🎯 Focus Mode ON — Press ESC to exit");
+}
+
+/* ========== Profiles ========== */
+function loadProfiles(){
+  try { return JSON.parse(localStorage.getItem(STORE.PROFILES)) || []; }
+  catch(e) { return []; }
+}
+function saveProfiles(p){ localStorage.setItem(STORE.PROFILES, JSON.stringify(p)); }
+
+function createProfile(name){
+  const p = { name, createdAt:Date.now(), progress:{ level:1, bestSpeed:0, totalSessions:0, keyStats:{}, streak:0, lastDate:null, history:[] } };
+  const profiles = loadProfiles();
+  profiles.push(p);
+  saveProfiles(profiles);
+  profile = p;
+  isGuest = false;
+  localStorage.setItem(STORE.CURRENT, name);
+  localStorage.removeItem(STORE.GUEST_SESSION);
+  updateUserChip();
+}
+function loadProfile(name){
+  const p = loadProfiles().find(x=>x.name===name);
+  if (p) { profile = p; isGuest = false; return true; }
+  return false;
+}
+function saveProgress(){
+  if (!profile) return;
+  if (isGuest) {
+    localStorage.setItem(STORE.GUEST_SESSION, JSON.stringify(profile));
+    return;
+  }
+  const profiles = loadProfiles();
+  const i = profiles.findIndex(x=>x.name===profile.name);
+  if (i>=0){ profiles[i] = profile; saveProfiles(profiles); }
+}
+
+function updateUserChip(){
+  const t = I18N[settings.lang];
+  if (profile && !isGuest){
+    $('avatarText').textContent = profile.name.charAt(0).toUpperCase();
+    $('userName').textContent = profile.name;
+  } else {
+    $('avatarText').textContent = settings.lang === 'hi' ? 'आ' : 'U';
+    $('userName').textContent = settings.lang === 'hi' ? 'आप' : 'You';
+  }
+}
+
+/* ========== Welcome ========== */
+function showWelcome(){
+  $('welcomeOverlay').classList.add('show');
+  setTimeout(()=>$('welcomeName').focus(), 100);
+}
+function pickName(){
+  const inp = $('welcomeName');
+  if (!inp.classList.contains('show')){
+    inp.classList.add('show');
+    inp.focus();
+    return;
+  }
+  const name = inp.value.trim();
+  if (!name || name.length < 2){ showToast('Please enter a valid name', 'warn'); return; }
+  if (loadProfiles().some(p=>p.name.toLowerCase()===name.toLowerCase())){
+    loadProfile(name);
+    localStorage.setItem(STORE.CURRENT, name);
+  } else {
+    createProfile(name);
+  }
+  updateUserChip();
+  $('welcomeOverlay').classList.remove('show');
+  startTyping();
+  showToast('Welcome, ' + name + '! 👋', 'good');
+}
+function startAsGuest(){
+  isGuest = true;
+  profile = { name:'Guest', isGuest:true, createdAt:Date.now(), progress:{ level:1, bestSpeed:0, totalSessions:0, keyStats:{}, streak:0, lastDate:null, history:[] } };
+  updateUserChip();
+  $('welcomeOverlay').classList.remove('show');
+  startTyping();
+  showToast('Let\'s start! 🚀', 'good');
+}
+
+/* ========== Profile Menu ========== */
+function openProfileMenu(){
+  const body = $('profileMenuBody');
+  const t = I18N[settings.lang];
+  if (isGuest){
+    body.innerHTML = `
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">${settings.lang === 'hi' ? 'अभी आप बिना नाम के सीख रहे हैं। नाम जोड़ें ताकि progress सेव हो जाए।' : 'You are currently learning without a name. Add a name to save your progress.'}</p>
+      <input type="text" id="menuName" placeholder="${t.placeholderName}" maxlength="20" style="width:100%;padding:12px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:15px;font-family:inherit;margin-bottom:12px;outline:none;">
+      <button class="btn" style="width:100%;" onclick="addNameFromMenu()">${settings.lang === 'hi' ? 'नाम जोड़ें और progress सेव करें' : 'Add Name & Save Progress'}</button>
+    `;
+  } else {
+    body.innerHTML = `
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">${settings.lang === 'hi' ? 'नमस्ते' : 'Hello'}, <strong style="color:var(--text);">${profile.name}</strong>!</p>
+      <button class="btn btn-secondary" style="width:100%;" onclick="switchUser()">${settings.lang === 'hi' ? 'दूसरा नाम इस्तेमाल करें' : 'Switch User'}</button>
+    `;
+  }
+  $('profileMenuOverlay').classList.add('show');
+}
+function addNameFromMenu(){
+  const name = $('menuName').value.trim();
+  if (!name || name.length < 2){ showToast('Please enter a name', 'warn'); return; }
+  if (loadProfiles().some(p=>p.name.toLowerCase()===name.toLowerCase())){
+    showToast('Name already exists', 'warn'); return;
+  }
+  const guestProgress = profile.progress;
+  createProfile(name);
+  profile.progress = { ...guestProgress, level: profile.progress.level || 1 };
+  saveProgress();
+  updateUserChip();
+  closeOverlay('profileMenuOverlay');
+  showToast(I18N[settings.lang].savedName, 'good');
+}
+function switchUser(){
+  closeOverlay('profileMenuOverlay');
+  isGuest = true;
+  profile = null;
+  localStorage.removeItem(STORE.CURRENT);
+  localStorage.removeItem(STORE.GUEST_SESSION);
+  updateUserChip();
+  $('welcomeName').value = '';
+  $('welcomeName').classList.remove('show');
+  showWelcome();
+}
+
+/* ========== Mode Switch ========== */
+function switchMode(mode){
+  currentMode = mode;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.mode===mode));
+  startTyping();
+}
+
+/* ========== Typing Engine ========== */
+function getContent(){
+  const lang = settings.lang;
+  const pool = TEXTS[lang];
+  const lvl = (profile?.progress.level || 1) - 1;
+  
+  if (currentMode === 'learn'){
+    return pool[Math.min(lvl, pool.length-1)];
+  } else if (currentMode === 'practice'){
+    return pool[Math.floor(Math.random()*pool.length)];
+  } else {
+    return lang === 'hi' 
+      ? 'सफलता अंतिम नहीं है, असफलता घातक नहीं है: जारी रखने का साहस ही मायने रखता है।'
+      : 'Success is not final, failure is not fatal: it is the courage to continue that counts.';
+  }
+}
+
+function startTyping(){
+  const content = getContent();
+  const blind = settings.blind === 'on';
+  typing = {
+    text: content, pos: 0, correct: 0, total: 0, errors: 0,
+    startTime: null, lastKeyTime: 0, finished: false,
+    keyStats: {}, blind, isTest: currentMode === 'test'
+  };
+  renderTypingText();
+  renderKeyboard();
+  updateTypingStats();
+  highlightNext();
+}
+
+function renderTypingText(){
+  const c = $('typeText');
+  c.innerHTML = '';
+  typing.text.split('').forEach((ch,i)=>{
+    const s = document.createElement('span');
+    s.className = 'char ' + (i===typing.pos ? 'current' : 'pending');
+    if (ch === ' ') {
+      s.classList.add('space-char');
+      s.textContent = '·';
+    } else {
+      s.textContent = ch;
+    }
+    c.appendChild(s);
+  });
+}
+
+function renderKeyboard(){
+  const kb = $('keyboard');
+  kb.innerHTML = '';
+  const rows = [['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l',';'],['z','x','c','v','b','n','m',',','.','/'],[' ']];
+  rows.forEach(row=>{
+    const rd = document.createElement('div');
+    rd.className = 'kb-row';
+    row.forEach(k=>{
+      const el = document.createElement('div');
+      const finger = FMAP[k] || 'thumb';
+      el.className = 'key ' + (FC[finger]||'thumb');
+      if (k===' '){ el.classList.add('wide'); el.textContent = 'Space'; }
+      else el.textContent = k.toUpperCase();
+      el.dataset.key = k;
+      rd.appendChild(el);
+    });
+    kb.appendChild(rd);
+  });
+}
+
+function highlightNext(){
+  document.querySelectorAll('.key').forEach(k=>k.classList.remove('next'));
+  if (!typing || typing.blind) return;
+  const ch = typing.text[typing.pos];
+  if (!ch) return;
+  const key = document.querySelector(`.key[data-key="${ch.toLowerCase()}"]`);
+  if (key) key.classList.add('next');
+  
+  const finger = FMAP[ch.toLowerCase()] || 'thumb';
+  const t = I18N[settings.lang];
+  $('fingerName').textContent = t.fingerNames[finger] || '—';
+  $('keyName').textContent = ch === ' ' ? 'SPACE' : ch.toUpperCase();
+}
+
+function updateTypingStats(){
+  if (!typing) return { speed:0, acc:100 };
+  const s = typing;
+  const timeMs = s.startTime ? (Date.now() - s.startTime) : 0;
+  const timeMin = Math.max(1, timeMs / 1000) / 60; 
+  const speed = Math.round((s.correct / 5) / timeMin);
+  const acc = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 100;
+  
+  $('tSpeed').textContent = speed;
+  $('tCorrect').textContent = acc + '%';
+  $('tCorrect').className = 'value ' + (acc >= 95 ? 'green' : acc >= 85 ? '' : 'red');
+  $('tWrong').textContent = s.errors;
+  return { speed, acc };
+}
+
+function handleKey(e){
+  if (!typing || typing.finished) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key.length !== 1) return;
+  e.preventDefault();
+
+  const s = typing;
+  const expected = s.text[s.pos];
+  const typed = e.key;
+  const nowMs = Date.now();
+
+  if (!s.startTime) s.startTime = nowMs;
+  s.total++;
+  if (!s.keyStats[expected]) s.keyStats[expected] = { total:0, errors:0 };
+  s.keyStats[expected].total++;
+
+  if (typed.toLowerCase() === expected.toLowerCase()){
+    s.correct++;
+    s.pos++;
+    if (s.pos >= s.text.length){ finishTyping(); return; }
+    renderTypingText(); 
+    highlightNext();
+  } else {
+    s.errors++;
+    s.keyStats[expected].errors++;
+    if (settings.errorMode === 'continue'){
+      s.pos++;
+      if (s.pos >= s.text.length){ finishTyping(); return; }
+      renderTypingText();
+      highlightNext();
+    } else {
+      const spans = document.querySelectorAll('.typing-text .char');
+      const span = spans[s.pos];
+      if (span) {
+        span.style.background = 'rgba(255,107,107,.8)';
+        setTimeout(()=>{ if(span) span.style.background = ''; }, 200);
+      }
+    }
+  }
+  updateTypingStats();
+}
+
+function finishTyping(){
+  const s = typing;
+  s.finished = true;
+  const elapsed = (Date.now() - s.startTime) / 60000;
+  const speed = Math.round((s.correct / 5) / elapsed);
+  const acc = Math.round((s.correct / s.total) * 100);
+
+  if (profile){
+    const p = profile.progress;
+    p.totalSessions = (p.totalSessions||0) + 1;
+    p.bestSpeed = Math.max(p.bestSpeed || 0, speed);
+    p.history = p.history || [];
+    p.history.push({ date: today(), speed, acc });
+    if (p.history.length > 20) p.history.shift();
+    
+    if (settings.autoDiff === 'on' && acc >= 95 && speed >= 15){
+      p.level = Math.min((p.level||1) + 1, TEXTS[settings.lang].length);
+    }
+    saveProgress();
+  }
+
+  const h = new Date().getHours();
+  const greet = h<12 ? "morning" : h<17 ? "afternoon" : "evening";
+  const t = I18N[settings.lang];
+  let msg = "";
+  
+  if (acc >= 95 && speed > 0){
+    msg = t.msgGreat.replace('{greet}', t.greetings[greet]).replace('{speed}', speed).replace('{acc}', acc);
+    showToast(msg, 'good');
+  } else if (acc >= 85){
+    msg = t.msgGood.replace('{speed}', speed).replace('{acc}', acc);
+    showToast(msg, '');
+  } else {
+    showToast(t.msgLow, 'warn');
+  }
+
+  setTimeout(()=>{ if (!typing?.finished){ return; } startTyping(); }, 1500);
+}
+
+/* ========== Progress & Settings ========== */
+function openProgress(){
+  if (!profile) return;
+  const p = profile.progress;
+  $('pSessions').textContent = p.totalSessions || 0;
+  $('pBest').textContent = (p.bestSpeed || 0) + ' WPM';
+  $('pStreak').textContent = (p.streak || 0);
+
+  const hist = p.history || [];
+  $('pHistory').innerHTML = hist.length
+    ? hist.slice(-5).map(h=>`${h.date} — ${h.speed} WPM · ${h.acc}%`).join('<br>')
+    : 'No practice yet.';
+
+  const ks = p.keyStats || {};
+  const weak = Object.entries(ks)
+    .map(([k,v])=>({k, rate: v.total>0 ? v.errors/v.total : 0, total: v.total}))
+    .filter(x=>x.total >= 5)
+    .sort((a,b)=>b.rate-a.rate)
+    .slice(0,5);
+  $('pWeak').innerHTML = weak.length
+    ? weak.map(w=>{
+        const rate = Math.round(w.rate*100);
+        const color = rate>20 ? 'var(--red)' : rate>10 ? 'var(--yellow)' : 'var(--green)';
+        return `<span style="color:${color};">${w.k.toUpperCase()}</span> — ${rate}% error (${w.total} times)`;
+      }).join('<br>')
+    : 'Practice a bit more to see this.';
+
+  $('progressOverlay').classList.add('show');
+}
+
+function openSettings(){ $('settingsOverlay').classList.add('show'); }
+
+function resetAll(){
+  if (!confirm(I18N[settings.lang].confirmReset)) return;
+  [STORE.PROFILES, STORE.CURRENT, STORE.SETTINGS, STORE.GUEST_SESSION].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+
+/* ========== Event Listeners ========== */
+document.querySelectorAll('.overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('show');
+  });
+});
+
+document.addEventListener('keydown', (e)=>{
+  if (document.querySelector('.overlay.show')) {
+    if (e.key === 'Escape') document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));
+    return;
+  }
+  if (e.key === 'Escape' && focusMode){ setFocusMode(false); return; }
+  handleKey(e);
+});
+
+document.addEventListener('mousedown', (e)=>{ if (focusMode) e.preventDefault(); }, true);
+document.addEventListener('contextmenu', (e)=>{ if (focusMode) e.preventDefault(); }, true);
+
+/* ========== Initialize ========== */
+window.addEventListener('DOMContentLoaded', ()=>{
+  loadSettings();
+
+  const savedName = localStorage.getItem(STORE.CURRENT);
+  const guestSession = localStorage.getItem(STORE.GUEST_SESSION);
+
+  if (savedName && loadProfile(savedName)){
+    updateUserChip();
+    startTyping();
+  } else if (guestSession){
+    try {
+      profile = JSON.parse(guestSession);
+      isGuest = true;
+      updateUserChip();
+      startTyping();
+    } catch(e){ showWelcome(); }
+  } else {
+    profile = { name:'Guest', isGuest:true, createdAt:Date.now(), progress:{ level:1, bestSpeed:0, totalSessions:0, keyStats:{}, streak:0, lastDate:null, history:[] } };
+    isGuest = true;
+    updateUserChip();
+    startTyping(); 
+    showWelcome();
+  }
+
+  setTimeout(()=>{ document.body.focus(); }, 200);
+});
+
+window.addEventListener('beforeunload', (e)=>{
+  if (focusMode){ e.preventDefault(); e.returnValue = ''; }
+});
+</script>
+</body>
+</html>
